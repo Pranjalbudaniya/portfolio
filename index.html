@@ -2,213 +2,290 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Pranjal Budaniya — Portfolio</title>
   <meta name="description" content="Pranjal Budaniya — Android apps, UI craft, skills, projects, and contact." />
   <meta property="og:title" content="Pranjal Budaniya — Portfolio" />
   <meta property="og:description" content="Pranjal Budaniya — Android apps, UI craft, skills, projects, and contact." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#F9F9F7" />
+  <meta name="theme-color" content="#F4EFE6" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
-    rel="stylesheet"
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' fill='%23141210' stroke='%23FFFCF6' stroke-width='4'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23D62828'%3EPB%3C/text%3E%3C/svg%3E"
   />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="vendor/fonts.css" />
+  <link rel="stylesheet" href="styles.css?v=ce1" />
 </head>
-<body class="is-loading">
-  <!-- Subtle scroll depth rule (non-interactive) -->
-  <div class="scroll-line" id="scroll-line" aria-hidden="true">
-    <div class="scroll-line__bar" id="scroll-bar"></div>
+<body class="is-entering">
+  <!-- GLOBAL TACTILE PAPER TEXTURES (zero images, zero network) -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="paper-creases" aria-hidden="true"></div>
+
+  <!-- THREE.JS 3D LAYERED PAPER COLLAGE WORLD (with Canvas 2D fallback) -->
+  <canvas class="scene-canvas" id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- AFTER EFFECTS IMPACT FRAME FLASH (single crisp beat, skipped under reduced-motion) -->
+  <div class="impact-flash" id="impact-flash" aria-hidden="true">
+    <svg class="impact-lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
+      <g stroke="#141210" stroke-width="5" stroke-linecap="square">
+        <line x1="600" y1="350" x2="0" y2="0" />
+        <line x1="600" y1="350" x2="180" y2="-40" />
+        <line x1="600" y1="350" x2="420" y2="-60" />
+        <line x1="600" y1="350" x2="780" y2="-60" />
+        <line x1="600" y1="350" x2="1060" y2="-40" />
+        <line x1="600" y1="350" x2="1240" y2="80" />
+        <line x1="600" y1="350" x2="1260" y2="380" />
+        <line x1="600" y1="350" x2="1220" y2="700" />
+        <line x1="600" y1="350" x2="960" y2="760" />
+        <line x1="600" y1="350" x2="620" y2="770" />
+        <line x1="600" y1="350" x2="280" y2="760" />
+        <line x1="600" y1="350" x2="-40" y2="620" />
+        <line x1="600" y1="350" x2="-60" y2="300" />
+      </g>
+    </svg>
   </div>
 
-  <!-- Tactile blend-mode cursor (desktop pointer only) -->
-  <div class="cursor" id="cursor" aria-hidden="true">
-    <span class="cursor__label" id="cursor-label"></span>
+  <!-- TOP INK SCROLL PROGRESS STRIP (non-interactive) -->
+  <div class="progress-tape" aria-hidden="true">
+    <div class="progress-tape__fill" id="progress-fill"></div>
   </div>
 
-  <!-- Floating exhibition chapter readout (bottom-right, non-interactive) -->
-  <div class="telemetry" id="telemetry" aria-hidden="true">
-    <span class="telemetry__chapter" id="telemetry-chapter">00 / INTRO</span>
-    <span class="telemetry__sep">—</span>
-    <span class="telemetry__pct" id="telemetry-pct">000%</span>
+  <!-- SMALL COMIC FRAME COUNTER (bottom-right stamp, fades in past hero) -->
+  <div class="frame-stamp" id="frame-stamp" aria-hidden="true">
+    <span class="frame-stamp__label" id="stamp-chapter">CH.00</span>
+    <span class="frame-stamp__sep">/</span>
+    <span class="frame-stamp__pct" id="stamp-pct">00%</span>
   </div>
 
-  <!-- Floating typographic preview plate for Projects index (desktop hover) -->
-  <div class="project-preview" id="project-preview" aria-hidden="true">
-    <div class="project-preview__top">
-      <span class="project-preview__num" id="preview-num">01</span>
-      <span class="project-preview__badge" id="preview-badge">GITHUB ↗</span>
-    </div>
-    <p class="project-preview__title" id="preview-title">Drift Stream</p>
-    <p class="project-preview__stack" id="preview-stack">Android · Kotlin</p>
-    <p class="project-preview__slug" id="preview-slug">Pranjalbudaniya/Drift-Stream</p>
-  </div>
-
-  <main id="top">
-    <!-- BAND 0: OPENING POSTER (Paper, Zero Top Buttons, Zero Images, Reactive Ink Canvas) -->
-    <section class="poster-band surface-paper" data-chapter="00 / INTRO" aria-label="Introduction">
-      <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
-
-      <div class="container poster-band__content">
-        <div class="masthead">
-          <span class="masthead__item" id="masthead-name">Pranjal Budaniya</span>
-          <span class="masthead__item masthead__mono" id="masthead-year">2026</span>
-        </div>
-
-        <div class="hero">
-          <div class="hero__type-wrap">
-            <h1 class="hero__title" id="hero-title">
-              <span class="hero__mask">
-                <span class="hero__word hero__word--solid" id="hero-first">Pranjal</span>
-              </span>
-              <span class="hero__mask">
-                <span class="hero__word hero__word--outline" id="hero-last">Budaniya</span>
-              </span>
-            </h1>
-            <span class="hero__index" aria-hidden="true" id="hero-watermark">01</span>
+  <!-- MAIN SCROLLABLE 3D PAPER STAGE -->
+  <div class="camera-rig" id="camera-rig">
+    <main id="top">
+      <!-- ================================================================
+           SCENE 00: HERO — TORN PAPER SLAM-IN POSTER
+           ================================================================ -->
+      <section class="hero-scene" id="hero" data-chapter="CH.00" aria-label="Introduction">
+        <div class="container hero-scene__inner">
+          <!-- Static print masthead (no top nav buttons!) -->
+          <div class="masthead">
+            <span class="masthead__stamp" id="masthead-name">PRANJAL BUDANIYA</span>
+            <span class="masthead__meta" id="masthead-meta">VOL.01 — INDIA — 2026</span>
           </div>
 
-          <div class="hero__rule" id="hero-rule"></div>
+          <div class="hero-collage">
+            <!-- Hand-drawn ink splash behind name -->
+            <svg class="hero-splash wiggle" viewBox="0 0 420 260" aria-hidden="true">
+              <path d="M98 118 C64 82, 42 54, 18 68 C48 92, 62 120, 38 148 C76 140, 102 152, 86 196 C126 174, 168 188, 198 228 C212 184, 250 176, 306 206 C284 166, 314 148, 368 158 C332 132, 344 108, 396 84 C342 88, 316 68, 326 24 C284 62, 240 58, 212 16 C194 60, 154 68, 114 36 C122 72, 118 98, 98 118 Z" fill="#D62828" />
+              <circle cx="48" cy="212" r="9" fill="#141210" />
+              <circle cx="378" cy="36" r="11" fill="#141210" />
+              <circle cx="350" cy="222" r="6" fill="#D62828" />
+            </svg>
 
-          <div class="grid-row hero__meta-row">
-            <div class="col-label">
-              <p class="meta-primary" id="hero-role">Android Apps &amp; UI</p>
-              <p class="meta-muted" id="hero-location">India</p>
+            <!-- Taped edition sticker -->
+            <div class="role-sticker cutout" id="hero-role-wrap">
+              <span class="tape tape--top"></span>
+              <span id="hero-role">Android Apps &amp; UI</span>
             </div>
-            <div class="col-content hero__meta-right">
-              <p class="hero__tagline" id="hero-tagline">
+
+            <!-- Monumental paper cut-out headline -->
+            <h1 class="hero-title" id="hero-title">
+              <span class="cutout-line cutout-line--ink" id="hero-first">PRANJAL</span>
+              <span class="cutout-line cutout-line--paper" id="hero-last">BUDANIYA</span>
+            </h1>
+
+            <!-- Hand-drawn doodle arrow pointing to tagline -->
+            <svg class="hero-arrow wiggle" viewBox="0 0 110 72" fill="none" aria-hidden="true">
+              <path d="M8 10 C34 12, 58 24, 92 54" stroke="#141210" stroke-width="4" stroke-linecap="round" />
+              <path d="M74 56 L96 57 L89 35" stroke="#141210" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+
+            <!-- Bottom torn paper strip with tagline -->
+            <div class="hero-strip cutout">
+              <span class="tape tape--left"></span>
+              <p class="hero-tagline" id="hero-tagline">
                 Building native Android apps with a soft spot for clean, uncluttered UI.
               </p>
-              <span class="hero__scroll-hint" aria-hidden="true">Scroll ↓</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Scroll-Velocity Kinetic Type Ribbon -->
-      <div class="kinetic-strip" aria-hidden="true">
-        <div class="kinetic-strip__skew" id="kinetic-skew">
-          <div class="kinetic-strip__track" id="kinetic-track"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BAND 1: ABOUT (Crisp Alabaster Paper + Subtle Paper Grain) -->
-    <section class="band surface-paper band--textured" id="about" data-chapter="01 / ABOUT" aria-labelledby="heading-about">
-      <div class="container">
-        <div class="grid-row">
-          <div class="col-label">
-            <h2 class="band__label" id="heading-about">
-              <span class="band__num">01</span>
-              <span>About</span>
-            </h2>
-          </div>
-          <div class="col-content">
-            <p class="statement js-enter" id="about-statement"></p>
-            <p class="prose js-enter" id="about-body"></p>
-            <dl class="detail-list js-enter" id="about-details"></dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BAND 2: SKILLS (Full-Bleed Obsidian + Live Gallery Spotlight) -->
-    <section class="band surface-obsidian spotlight-band" id="skills" data-chapter="02 / SKILLS" aria-labelledby="heading-skills">
-      <div class="spotlight-layer" id="skills-spotlight" aria-hidden="true"></div>
-      <div class="container spotlight-band__content">
-        <div class="grid-row">
-          <div class="col-label">
-            <h2 class="band__label" id="heading-skills">
-              <span class="band__num">02</span>
-              <span>Skills</span>
-            </h2>
-          </div>
-          <div class="col-content">
-            <div class="skill-matrix" id="skills-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BAND 3: INTERESTS (Paper — Sculptural Outlined-to-Solid Numerals) -->
-    <section class="band surface-paper band--textured" id="interests" data-chapter="03 / INTERESTS" aria-labelledby="heading-interests">
-      <div class="container">
-        <div class="grid-row">
-          <div class="col-label">
-            <h2 class="band__label" id="heading-interests">
-              <span class="band__num">03</span>
-              <span>Interests</span>
-            </h2>
-          </div>
-          <div class="col-content">
-            <div class="interest-stack" id="interests-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BAND 4: PROJECTS (Paper — Architectural Index with Floating Spec Preview) -->
-    <section class="band band--tight-top surface-paper band--textured" id="projects" data-chapter="04 / PROJECTS" aria-labelledby="heading-projects">
-      <div class="container">
-        <div class="grid-row">
-          <div class="col-label">
-            <h2 class="band__label" id="heading-projects">
-              <span class="band__num">04</span>
-              <span>Projects</span>
-            </h2>
-          </div>
-          <div class="col-content">
-            <div class="index-table" id="projects-table" role="table" aria-label="Projects index">
-              <div class="index-table__head" role="row">
-                <span role="columnheader">Entry</span>
-                <span role="columnheader">Type</span>
-                <span role="columnheader" class="align-right">Year</span>
+              <div class="hero-strip__cue" aria-hidden="true">
+                <span class="scroll-badge">SCROLL ↓</span>
               </div>
-              <div id="projects-rows" role="rowgroup"></div>
             </div>
           </div>
         </div>
+
+        <!-- Manga speed-line halftone marquee ribbon -->
+        <div class="manga-ribbon" id="manga-ribbon" aria-hidden="true">
+          <div class="manga-ribbon__track" id="ribbon-track"></div>
+        </div>
+      </section>
+
+      <!-- Torn paper rip divider -->
+      <div class="rip-divider rip-divider--ink" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,26 L42,10 L96,34 L148,14 L212,32 L268,8 L330,36 L392,16 L458,34 L518,12 L584,38 L646,14 L710,30 L774,6 L838,34 L902,16 L966,36 L1028,12 L1094,30 L1158,8 L1222,36 L1286,18 L1350,32 L1404,12 L1440,24 L1440,48 L0,48 Z" fill="#141210" />
+        </svg>
       </div>
-    </section>
 
-    <!-- BAND 5: CONTACT (Full-Bleed Klein Blue Poster + Giant Drifting Hollow Echo) -->
-    <section class="band surface-cobalt closing" id="contact" data-chapter="05 / CONTACT" aria-labelledby="heading-contact">
-      <span class="closing__echo" id="closing-echo" aria-hidden="true">HELLO</span>
-
-      <div class="container closing__content">
-        <div class="grid-row">
-          <div class="col-label">
-            <h2 class="band__label" id="heading-contact">
-              <span class="band__num">05</span>
-              <span>Contact</span>
+      <!-- ================================================================
+           SCENE 01: ABOUT — MANGA PANEL SPREAD & MASKING-TAPED STICKY NOTE
+           ================================================================ -->
+      <section class="manga-band manga-band--ink" id="about" data-chapter="CH.01" aria-labelledby="heading-about">
+        <div class="container">
+          <div class="chapter-head">
+            <h2 class="chapter-tag" id="heading-about">
+              <span class="chapter-tag__num">01</span>
+              <span>ABOUT</span>
             </h2>
+            <span class="chapter-head__scribble wiggle" aria-hidden="true">character sheet // 01</span>
           </div>
-          <div class="col-content">
-            <p class="closing__display js-enter" id="contact-heading">Get in touch.</p>
-            <p class="closing__lead js-enter" id="contact-lead"></p>
 
-            <div class="email-block js-enter">
-              <a href="mailto:budaniyapranjal@gmail.com" class="email-link" id="contact-email">budaniyapranjal@gmail.com</a>
-              <button type="button" class="copy-inline" id="copy-email">Copy address</button>
-            </div>
+          <div class="manga-spread">
+            <!-- Panel A: Big manifesto panel -->
+            <article class="manga-panel manga-panel--lead cutout peel-card" data-peel="5">
+              <span class="tape tape--corner-tl"></span>
+              <div class="panel-halftone" aria-hidden="true"></div>
+              <p class="manifesto" id="about-statement"></p>
+              <span class="panel-stamp">PAGE 01</span>
+            </article>
 
-            <ul class="social-list js-enter" id="contact-links"></ul>
+            <!-- Panel B: Ethos copy -->
+            <article class="manga-panel manga-panel--body cutout peel-card" data-peel="4">
+              <span class="tape tape--top-right"></span>
+              <p class="panel-kicker">NOTES ON CRAFT</p>
+              <p class="about-prose" id="about-body"></p>
+              <svg class="inline-squiggle wiggle" viewBox="0 0 180 20" fill="none" aria-hidden="true">
+                <path d="M2 12 Q 20 2, 38 12 T 74 12 T 110 12 T 146 12 T 178 10" stroke="#D62828" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </article>
+
+            <!-- Panel C: Handwritten Sticky Note + Stamp Stats -->
+            <aside class="sticky-note peel-card" data-peel="7">
+              <span class="tape tape--top"></span>
+              <p class="sticky-note__hand wiggle" id="about-sticky">keep it sharp, fast &amp; ad-free!</p>
+              <dl class="stamp-list" id="about-details"></dl>
+            </aside>
           </div>
         </div>
+      </section>
 
-        <footer class="footer">
-          <span id="footer-copy">© 2026 Pranjal Budaniya</span>
-          <a href="#top" class="footer__top" id="back-top">Back to top ↑</a>
-        </footer>
+      <!-- Torn paper rip back to warm cotton paper -->
+      <div class="rip-divider rip-divider--paper" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,18 L54,36 L112,12 L176,34 L236,10 L298,38 L362,14 L426,32 L488,8 L552,36 L618,16 L682,34 L746,12 L810,38 L874,14 L938,32 L1002,8 L1068,36 L1132,16 L1196,34 L1260,10 L1326,36 L1390,14 L1440,26 L1440,48 L0,48 Z" fill="#F4EFE6" />
+        </svg>
       </div>
-    </section>
-  </main>
 
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+      <!-- ================================================================
+           SCENE 02: SKILLS — LAYERED 3D CUT-OUT STICKER CARDS
+           ================================================================ -->
+      <section class="manga-band manga-band--paper" id="skills" data-chapter="CH.02" aria-labelledby="heading-skills">
+        <div class="container">
+          <div class="chapter-head chapter-head--dark">
+            <h2 class="chapter-tag chapter-tag--red" id="heading-skills">
+              <span class="chapter-tag__num">02</span>
+              <span>SKILLS</span>
+            </h2>
+            <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" aria-hidden="true">hover or tap to peel ↗</span>
+          </div>
+
+          <div class="skills-deck" id="skills-deck"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 03: INTERESTS — PINNED WHIP-PAN MANGA PANELS
+           ================================================================ -->
+      <section class="manga-band manga-band--newsprint" id="interests" data-chapter="CH.03" aria-labelledby="heading-interests">
+        <div class="container">
+          <div class="chapter-head chapter-head--dark">
+            <h2 class="chapter-tag chapter-tag--ink" id="heading-interests">
+              <span class="chapter-tag__num">03</span>
+              <span>INTERESTS</span>
+            </h2>
+            <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" aria-hidden="true">what keeps me building</span>
+          </div>
+
+          <div class="interests-strip" id="interests-strip"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SCENE 04: PROJECTS — CUT-OUT MANGA PAGE-FLIP GALLERY
+           ================================================================ -->
+      <section class="manga-band manga-band--paper" id="projects" data-chapter="CH.04" aria-labelledby="heading-projects">
+        <div class="container">
+          <div class="chapter-head chapter-head--dark">
+            <h2 class="chapter-tag chapter-tag--red" id="heading-projects">
+              <span class="chapter-tag__num">04</span>
+              <span>PROJECTS</span>
+            </h2>
+            <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" aria-hidden="true">real builds on github ★</span>
+          </div>
+
+          <div class="projects-collage" id="projects-collage"></div>
+        </div>
+      </section>
+
+      <!-- Torn red paper rip entering Finale -->
+      <div class="rip-divider rip-divider--red" aria-hidden="true">
+        <svg viewBox="0 0 1440 48" preserveAspectRatio="none">
+          <path d="M0,28 L60,10 L118,36 L182,12 L246,34 L310,8 L374,38 L438,14 L504,34 L568,10 L634,36 L698,14 L762,32 L826,8 L890,36 L954,16 L1018,34 L1082,10 L1146,36 L1212,14 L1276,32 L1340,12 L1398,34 L1440,20 L1440,48 L0,48 Z" fill="#D62828" />
+        </svg>
+      </div>
+
+      <!-- ================================================================
+           SCENE 05: CONTACT — BOLD VERMILION STAMP FINALE
+           ================================================================ -->
+      <section class="manga-band manga-band--red closing" id="contact" data-chapter="CH.05" aria-labelledby="heading-contact">
+        <div class="closing-burst" aria-hidden="true">
+          <svg viewBox="0 0 500 500" class="wiggle">
+            <path d="M250 18 L286 130 L402 82 L344 190 L468 232 L352 284 L414 394 L296 348 L250 470 L204 348 L86 394 L148 284 L32 232 L156 190 L98 82 L214 130 Z" fill="none" stroke="#141210" stroke-width="5" />
+          </svg>
+        </div>
+
+        <div class="container closing__inner">
+          <div class="chapter-head">
+            <h2 class="chapter-tag chapter-tag--paper" id="heading-contact">
+              <span class="chapter-tag__num">05</span>
+              <span>CONTACT</span>
+            </h2>
+            <span class="chapter-head__scribble wiggle" aria-hidden="true">end credit scene ★</span>
+          </div>
+
+          <div class="closing-card cutout peel-card" data-peel="3">
+            <span class="tape tape--top"></span>
+            <p class="closing-title" id="contact-heading">GET IN TOUCH!</p>
+            <p class="closing-lead" id="contact-lead"></p>
+
+            <div class="email-strip">
+              <a href="mailto:budaniyapranjal@gmail.com" class="email-sticker" id="contact-email">
+                budaniyapranjal@gmail.com
+              </a>
+              <button type="button" class="stamp-btn" id="copy-email">
+                <span id="copy-label">COPY</span>
+              </button>
+            </div>
+
+            <div class="link-stickers" id="contact-links"></div>
+          </div>
+
+          <footer class="footer">
+            <span id="footer-copy">© 2026 PRANJAL BUDANIYA</span>
+            <span class="footer__engine" id="engine-badge">THREE.JS · GSAP · LENIS</span>
+            <a href="#top" class="footer__top" id="back-top">BACK TO TOP ↑</a>
+          </footer>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Local vendored libraries (zero CDN failure, instant load, zero console errors) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="data.js?v=ce1"></script>
+  <script src="script.js?v=ce1"></script>
 </body>
 </html>

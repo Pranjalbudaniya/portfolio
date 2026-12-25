@@ -1,8 +1,8 @@
 /**
- * IMMERSIVE PURE-TYPE EDITION (LOCAL BRANCH: immersive)
- * Hydration, curtain reveal, piano-wave display letters, reactive ink canvas,
- * scroll-velocity ribbon physics, obsidian spotlight, floating project preview,
- * chapter telemetry, and blend-mode spring cursor.
+ * PAPER CUT // ANIME EDIT — ENGINE
+ * Real Three.js 3D layered paper world + GSAP ScrollTrigger + Lenis smooth scroll
+ * Automatic WebGL fallback · adaptive low-end quality · reduced-motion safe
+ * Zero images · zero external CDN requests · zero console errors.
  */
 
 (function () {
@@ -11,355 +11,474 @@
   const p = window.PORTFOLIO || {};
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const isLowEnd =
+    window.innerWidth < 768 ||
+    (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4) ||
+    (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4);
 
   function setText(id, val) {
     const el = document.getElementById(id);
     if (el && val !== undefined && val !== null) el.textContent = val;
   }
 
-  function extractRepoSlug(url) {
-    if (!url) return "Private / local entry";
-    try {
-      const parsed = new URL(url);
-      return parsed.pathname.replace(/^\/+|\/+$/g, "") || parsed.host;
-    } catch (_) {
-      return url;
-    }
-  }
+  /* ------------------------------------------------------------------
+   * 1. Hand-drawn SVG Doodles & Manga Project Sketches (Pure Vector Ink)
+   * ------------------------------------------------------------------ */
+  const DOODLES = {
+    brackets: `
+      <svg class="skill-card__doodle wiggle" viewBox="0 0 64 64" fill="none">
+        <path d="M22 14 L10 32 L22 50" stroke="#141210" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M42 14 L54 32 L42 50" stroke="#141210" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="36" y1="12" x2="28" y2="52" stroke="#D62828" stroke-width="4.5" stroke-linecap="round"/>
+      </svg>`,
+    phone: `
+      <svg class="skill-card__doodle wiggle" viewBox="0 0 64 64" fill="none">
+        <rect x="18" y="8" width="28" height="48" rx="4" fill="#FFFCF6" stroke="#141210" stroke-width="4"/>
+        <line x1="25" y1="18" x2="39" y2="18" stroke="#D62828" stroke-width="3.5" stroke-linecap="round"/>
+        <rect x="24" y="25" width="16" height="14" stroke="#141210" stroke-width="3"/>
+        <circle cx="32" cy="48" r="2.8" fill="#141210"/>
+      </svg>`,
+    bolt: `
+      <svg class="skill-card__doodle wiggle" viewBox="0 0 64 64" fill="none">
+        <path d="M36 8 L14 36 H31 L27 56 L50 28 H33 L36 8 Z" fill="#D62828" stroke="#141210" stroke-width="3.8" stroke-linejoin="round"/>
+      </svg>`
+  };
 
-  function splitLetters(el, text) {
-    if (!el) return;
-    el.innerHTML = "";
-    const chars = Array.from(text || "");
-    const spans = chars.map((ch) => {
-      const span = document.createElement("span");
-      span.className = "char";
-      span.textContent = ch === " " ? "\u00A0" : ch;
-      el.appendChild(span);
-      return span;
-    });
-
-    if (!finePointer || reducedMotion) return;
-
-    spans.forEach((span, idx) => {
-      span.addEventListener("mouseenter", () => {
-        span.classList.add("is-wave");
-        if (spans[idx - 1]) spans[idx - 1].classList.add("is-neighbor");
-        if (spans[idx + 1]) spans[idx + 1].classList.add("is-neighbor");
-      });
-      span.addEventListener("mouseleave", () => {
-        span.classList.remove("is-wave");
-        if (spans[idx - 1]) spans[idx - 1].classList.remove("is-neighbor");
-        if (spans[idx + 1]) spans[idx + 1].classList.remove("is-neighbor");
-      });
-    });
-  }
+  const SKETCHES = {
+    stream: `
+      <svg viewBox="0 0 320 180" fill="none">
+        <path d="M0 0 L70 40 M320 0 L250 40 M0 180 L70 140 M320 180 L250 140" stroke="#141210" stroke-width="2" stroke-dasharray="6 5" opacity="0.35"/>
+        <rect x="18" y="20" width="186" height="140" fill="#FFFCF6" stroke="#141210" stroke-width="4"/>
+        <polygon points="94,64 94,116 138,90" fill="#D62828" stroke="#141210" stroke-width="4" stroke-linejoin="round"/>
+        <line x1="34" y1="142" x2="188" y2="142" stroke="#141210" stroke-width="4"/>
+        <line x1="34" y1="142" x2="118" y2="142" stroke="#D62828" stroke-width="5"/>
+        <circle cx="118" cy="142" r="6" fill="#FFFCF6" stroke="#141210" stroke-width="3.5"/>
+        <rect x="218" y="22" width="84" height="36" fill="#F7E39B" stroke="#141210" stroke-width="3.5"/>
+        <line x1="230" y1="40" x2="288" y2="40" stroke="#141210" stroke-width="3.5"/>
+        <rect x="218" y="72" width="84" height="36" fill="#FFFCF6" stroke="#141210" stroke-width="3.5"/>
+        <line x1="230" y1="90" x2="278" y2="90" stroke="#141210" stroke-width="3"/>
+        <rect x="218" y="122" width="84" height="36" fill="#141210"/>
+        <line x1="230" y1="140" x2="286" y2="140" stroke="#FFFCF6" stroke-width="3.5"/>
+      </svg>`,
+    kit: `
+      <svg viewBox="0 0 320 180" fill="none">
+        <rect x="18" y="20" width="86" height="62" fill="#D62828" stroke="#141210" stroke-width="4"/>
+        <circle cx="44" cy="51" r="11" fill="#FFFCF6" stroke="#141210" stroke-width="3.5"/>
+        <line x1="66" y1="51" x2="90" y2="51" stroke="#FFFCF6" stroke-width="4"/>
+        <rect x="117" y="20" width="86" height="62" fill="#FFFCF6" stroke="#141210" stroke-width="4"/>
+        <path d="M136 62 L152 44 L168 54 L184 36" stroke="#141210" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="216" y="20" width="86" height="62" fill="#F7E39B" stroke="#141210" stroke-width="4"/>
+        <rect x="236" y="36" width="46" height="30" fill="#FFFCF6" stroke="#141210" stroke-width="3.5"/>
+        <rect x="18" y="96" width="136" height="64" fill="#141210" stroke="#141210" stroke-width="4"/>
+        <line x1="36" y1="122" x2="124" y2="122" stroke="#FFFCF6" stroke-width="4"/>
+        <line x1="36" y1="138" x2="98" y2="138" stroke="#D62828" stroke-width="4"/>
+        <rect x="166" y="96" width="136" height="64" fill="#FFFCF6" stroke="#141210" stroke-width="4"/>
+        <line x1="186" y1="118" x2="280" y2="118" stroke="#141210" stroke-width="4"/>
+        <line x1="186" y1="136" x2="256" y2="136" stroke="#D62828" stroke-width="4" stroke-dasharray="8 6"/>
+      </svg>`,
+    save: `
+      <svg viewBox="0 0 320 180" fill="none">
+        <rect x="18" y="18" width="284" height="144" fill="#FFFCF6" stroke="#141210" stroke-width="4"/>
+        <rect x="34" y="34" width="94" height="32" fill="#F7E39B" stroke="#141210" stroke-width="3.5"/>
+        <line x1="48" y1="50" x2="112" y2="50" stroke="#141210" stroke-width="4.5"/>
+        <rect x="34" y="84" width="38" height="24" fill="#D62828" stroke="#141210" stroke-width="3"/>
+        <rect x="80" y="84" width="38" height="24" fill="#FFFCF6" stroke="#141210" stroke-width="3"/>
+        <line x1="34" y1="128" x2="118" y2="128" stroke="#141210" stroke-width="3.5"/>
+        <path d="M148 134 L176 106 L202 118 L234 74 L260 88 L286 44" stroke="#D62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="286" cy="44" r="7" fill="#141210" stroke="#FFFCF6" stroke-width="2.5"/>
+        <line x1="146" y1="142" x2="290" y2="142" stroke="#141210" stroke-width="3"/>
+      </svg>`
+  };
 
   /* ------------------------------------------------------------------
-   * 1. Hydrate DOM from data.js (exact real data, zero fake content)
+   * 2. Hydrate DOM from data.js
    * ------------------------------------------------------------------ */
   function hydrate() {
-    const fullName = [p.firstName, p.lastName].filter(Boolean).join(" ").trim() || "Portfolio";
+    const fullName = [p.firstName, p.lastName].filter(Boolean).join(" ").trim() || "Pranjal Budaniya";
     document.title = `${fullName} — Portfolio`;
-    const ogTitle = document.querySelector('meta[property="og:title"]');
-    if (ogTitle) ogTitle.setAttribute("content", `${fullName} — Portfolio`);
-
-    setText("masthead-name", fullName);
-    setText("masthead-year", p.year || "2026");
-
-    const firstEl = document.getElementById("hero-first");
-    const lastEl = document.getElementById("hero-last");
-    splitLetters(firstEl, p.firstName || "Pranjal");
-    splitLetters(lastEl, p.lastName || "Budaniya");
-
-    setText("hero-role", p.role || "");
-    setText("hero-location", p.location || "");
+    setText("masthead-name", fullName.toUpperCase());
+    setText("masthead-meta", `VOL.01 — ${(p.location || "INDIA").toUpperCase()} — ${p.year || "2026"}`);
+    setText("hero-role", p.role || "Android Apps & UI");
+    setText("hero-first", (p.firstName || "Pranjal").toUpperCase());
+    setText("hero-last", (p.lastName || "Budaniya").toUpperCase());
     setText("hero-tagline", p.tagline || "");
 
-    // Scroll-velocity kinetic ribbon
-    const track = document.getElementById("kinetic-track");
-    if (track) {
-      const phraseText = (p.ribbonText || `${fullName} — PORTFOLIO — ${p.year || "2026"} —`).trim();
-      track.innerHTML = "";
+    // Manga ribbon
+    const ribbon = document.getElementById("ribbon-track");
+    if (ribbon) {
+      const txt = p.ribbonText || "PRANJAL BUDANIYA ★ ANDROID & UI ★ 2026 ★";
+      ribbon.innerHTML = "";
       for (let i = 0; i < 6; i++) {
         const span = document.createElement("span");
-        span.className =
-          i % 2 === 1
-            ? "kinetic-strip__phrase kinetic-strip__phrase--outline"
-            : "kinetic-strip__phrase";
-        span.textContent = phraseText.replace(/—\s*$/, "").trim();
-        const dot = document.createElement("span");
-        dot.className = "kinetic-strip__dot";
-        track.append(span, dot);
+        span.className = "ribbon-word";
+        span.textContent = txt;
+        ribbon.appendChild(span);
       }
     }
 
-    // About
+    // About statement with red highlighter mark
     const stmt = document.getElementById("about-statement");
     if (stmt && p.about) {
-      stmt.innerHTML = "";
-      if (p.about.statementPrefix) {
-        stmt.appendChild(document.createTextNode(p.about.statementPrefix + " "));
-      }
-      if (p.about.statementHighlight) {
-        const em = document.createElement("span");
-        em.className = "statement__accent";
-        em.textContent = p.about.statementHighlight;
-        stmt.appendChild(em);
-      }
-      if (p.about.statementSuffix) {
-        stmt.appendChild(document.createTextNode(" " + p.about.statementSuffix));
-      }
+      stmt.innerHTML = `${p.about.statementPrefix} <span class="highlighter" id="about-hl">${p.about.statementHighlight}</span> ${p.about.statementSuffix}`;
     }
     setText("about-body", p.about?.body || "");
+    setText("about-sticky", p.about?.stickyNote || "");
 
     const detailsEl = document.getElementById("about-details");
     if (detailsEl && Array.isArray(p.about?.details)) {
       detailsEl.innerHTML = "";
-      p.about.details.forEach((item) => {
+      p.about.details.forEach((d) => {
         const row = document.createElement("div");
-        row.className = "detail-list__row";
-        const dt = document.createElement("dt");
-        dt.textContent = item.label;
-        const dd = document.createElement("dd");
-        dd.textContent = item.value;
-        row.append(dt, dd);
+        row.className = "stamp-row";
+        row.innerHTML = `<dt>${d.label}</dt><dd>${d.value}</dd>`;
         detailsEl.appendChild(row);
       });
     }
 
-    // Skills Matrix (Obsidian band)
-    const skillsEl = document.getElementById("skills-list");
+    // Skills Cut-out Deck
+    const skillsEl = document.getElementById("skills-deck");
     if (skillsEl && Array.isArray(p.skills)) {
       skillsEl.innerHTML = "";
       p.skills.forEach((s, idx) => {
-        const row = document.createElement("div");
-        row.className = "skill-row js-enter";
-        row.style.transitionDelay = `${idx * 55}ms`;
-
-        const num = document.createElement("span");
-        num.className = "skill-row__num";
-        num.textContent = String(idx + 1).padStart(2, "0");
-
-        const title = document.createElement("h3");
-        title.className = "skill-row__group";
-        title.textContent = s.group;
-
-        const list = document.createElement("p");
-        list.className = "skill-row__list";
-        list.textContent = s.list;
-
-        row.append(num, title, list);
-        skillsEl.appendChild(row);
+        const card = document.createElement("article");
+        card.className = "skill-card peel-card";
+        card.dataset.peel = "6";
+        card.setAttribute("tabindex", "0");
+        const chips = (s.tokens || [])
+          .map((t) => `<span class="paper-chip">${t}</span>`)
+          .join("");
+        card.innerHTML = `
+          <span class="tape ${idx === 1 ? "tape--top" : idx === 0 ? "tape--left" : "tape--top-right"}"></span>
+          <div class="skill-card__top">
+            <span class="skill-card__num">${s.num || String(idx + 1).padStart(2, "0")}</span>
+            <span class="skill-card__stamp">${s.stamp || "TAG"}</span>
+          </div>
+          ${DOODLES[s.doodle] || DOODLES.brackets}
+          <h3 class="skill-card__title">${s.group}</h3>
+          <p class="skill-card__note">${s.note || ""}</p>
+          <div class="skill-card__chips">${chips}</div>
+        `;
+        skillsEl.appendChild(card);
       });
     }
 
-    // Interests Stack
-    const interestsEl = document.getElementById("interests-list");
+    // Interests Manga Panels
+    const interestsEl = document.getElementById("interests-strip");
     if (interestsEl && Array.isArray(p.interests)) {
       interestsEl.innerHTML = "";
       p.interests.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "interest-row js-enter";
-        row.style.transitionDelay = `${idx * 60}ms`;
-
-        const num = document.createElement("span");
-        num.className = "interest-row__num";
-        num.setAttribute("aria-hidden", "true");
-        num.textContent = String(idx + 1).padStart(2, "0");
-
-        const content = document.createElement("div");
-        content.className = "interest-row__content";
-
-        const title = document.createElement("h3");
-        title.className = "interest-row__title";
-        title.textContent = item.title;
-
-        const body = document.createElement("p");
-        body.className = "interest-row__body";
-        body.textContent = item.description;
-
-        content.append(title, body);
-        row.append(num, content);
-        interestsEl.appendChild(row);
+        const panel = document.createElement("article");
+        panel.className = "interest-panel peel-card";
+        panel.dataset.peel = "3";
+        panel.innerHTML = `
+          <span class="tape ${idx % 2 === 0 ? "tape--left" : "tape--top-right"}"></span>
+          <span class="interest-panel__num">${item.num || String(idx + 1).padStart(2, "0")}</span>
+          <div>
+            <span class="interest-panel__tag">${item.tag || "NOTE"}</span>
+            <h3 class="interest-panel__title">${item.title}</h3>
+            <p class="interest-panel__desc">${item.description}</p>
+          </div>
+          <span class="interest-panel__kanji" aria-hidden="true">${item.kanji || ""}</span>
+        `;
+        interestsEl.appendChild(panel);
       });
     }
 
-    // Projects Table + Hover Preview Wiring
-    const projEl = document.getElementById("projects-rows");
+    // Projects Cut-out Cards
+    const projEl = document.getElementById("projects-collage");
     if (projEl && Array.isArray(p.projects)) {
       projEl.innerHTML = "";
-      p.projects.forEach((entry, idx) => {
-        const isLink = Boolean(entry.url);
-        const row = document.createElement(isLink ? "a" : "div");
-        row.className = "index-table__row js-enter";
-        row.style.transitionDelay = `${idx * 55}ms`;
-        row.setAttribute("role", "row");
-        if (isLink) {
-          row.href = entry.url;
-          row.target = "_blank";
-          row.rel = "noopener noreferrer";
-          row.dataset.cursorLabel = "OPEN ↗";
-        }
-
-        const titleCell = document.createElement("span");
-        titleCell.className = "index-table__main";
-        titleCell.setAttribute("role", "cell");
-
-        const title = document.createElement("span");
-        title.className = isLink
-          ? "index-table__title"
-          : "index-table__title index-table__title--empty";
-        title.textContent = isLink ? `${entry.title} ↗` : entry.title;
-        titleCell.appendChild(title);
-
-        if (entry.description) {
-          const desc = document.createElement("span");
-          desc.className = "index-table__desc";
-          desc.textContent = entry.description;
-          titleCell.appendChild(desc);
-        }
-
-        const type = document.createElement("span");
-        type.className = "index-table__type";
-        type.setAttribute("role", "cell");
-        type.textContent = entry.type;
-
-        const year = document.createElement("span");
-        year.className = "index-table__year align-right";
-        year.setAttribute("role", "cell");
-        year.textContent = entry.year;
-
-        row.append(titleCell, type, year);
-
-        // Attach floating typographic preview metadata
-        row.addEventListener("mouseenter", () => showPreview(entry, idx));
-        row.addEventListener("mouseleave", hidePreview);
-
-        projEl.appendChild(row);
+      p.projects.forEach((proj, idx) => {
+        const a = document.createElement("a");
+        a.href = proj.url || "#";
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "project-card peel-card";
+        a.dataset.peel = "6";
+        const tags = (proj.tags || [])
+          .map((t) => `<span class="paper-chip">${t}</span>`)
+          .join("");
+        a.innerHTML = `
+          <span class="tape ${idx === 1 ? "tape--top" : "tape--left"}"></span>
+          <div class="project-card__top">
+            <span class="project-card__num">EP.${proj.num || String(idx + 1).padStart(2, "0")} · ${proj.type}</span>
+            <span>${proj.year}</span>
+          </div>
+          <div class="project-card__sketch">${SKETCHES[proj.sketch] || SKETCHES.kit}</div>
+          <h3 class="project-card__title">${proj.title}</h3>
+          <p class="project-card__desc">${proj.description}</p>
+          <div class="project-card__foot">
+            <div class="project-card__tags">${tags}</div>
+            <span class="project-card__cta">GITHUB ↗</span>
+          </div>
+        `;
+        projEl.appendChild(a);
       });
     }
 
     // Contact
-    setText("contact-heading", p.contact?.heading || "Get in touch.");
+    setText("contact-heading", p.contact?.heading || "GET IN TOUCH!");
     setText("contact-lead", p.contact?.lead || "");
     const emailEl = document.getElementById("contact-email");
     if (emailEl && p.contact?.email) {
       emailEl.textContent = p.contact.email;
       emailEl.href = `mailto:${p.contact.email}`;
-      emailEl.dataset.cursorLabel = "MAIL";
     }
 
     const linksEl = document.getElementById("contact-links");
     if (linksEl && Array.isArray(p.contact?.links)) {
       linksEl.innerHTML = "";
-      p.contact.links.forEach((item) => {
-        const li = document.createElement("li");
-        if (item.url) {
-          const a = document.createElement("a");
-          a.href = item.url;
-          a.target = "_blank";
-          a.rel = "noopener noreferrer";
-          a.className = "social-link";
-          a.textContent = `${item.label} ↗`;
-          li.appendChild(a);
-        }
-        linksEl.appendChild(li);
+      p.contact.links.forEach((lk) => {
+        if (!lk.url) return;
+        const a = document.createElement("a");
+        a.href = lk.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.className = "link-sticker";
+        a.textContent = `${lk.label} ↗`;
+        linksEl.appendChild(a);
       });
     }
 
-    setText("footer-copy", `© ${p.year || new Date().getFullYear()} ${fullName}`);
+    setText("footer-copy", `© ${p.year || "2026"} ${fullName.toUpperCase()}`);
   }
 
   /* ------------------------------------------------------------------
-   * 2. Floating Typographic Project Preview Plate
+   * 3. 3D Layered Paper Collage World (Three.js + automatic 2D Fallback)
    * ------------------------------------------------------------------ */
-  const preview = document.getElementById("project-preview");
-  let previewActive = false;
-  let px = -400;
-  let py = -400;
-  let ptx = -400;
-  let pty = -400;
-  let prot = -2;
+  const sceneCanvas = document.getElementById("scene-canvas");
+  const engineBadge = document.getElementById("engine-badge");
+  let scrollProg = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let scrollVel = 0;
 
-  function showPreview(entry, idx) {
-    if (!preview || !finePointer || reducedMotion) return;
-    setText("preview-num", String(idx + 1).padStart(2, "0"));
-    setText("preview-badge", entry.url ? "GITHUB ↗" : "LOCAL");
-    setText("preview-title", entry.title);
-    setText("preview-stack", entry.type);
-    setText("preview-slug", extractRepoSlug(entry.url));
-    previewActive = true;
-    preview.classList.add("is-active");
-  }
+  let usingThree = false;
+  let threeRenderer = null;
+  let threeScene = null;
+  let threeCamera = null;
+  let paperMeshes = [];
+  let fallbackCtx = null;
+  let fallbackScraps = [];
 
-  function hidePreview() {
-    if (!preview) return;
-    previewActive = false;
-    preview.classList.remove("is-active");
-  }
+  function initThreePaper() {
+    if (!sceneCanvas || typeof window.THREE === "undefined") return false;
+    try {
+      threeRenderer = new THREE.WebGLRenderer({
+        canvas: sceneCanvas,
+        alpha: true,
+        antialias: !isLowEnd,
+        powerPreference: "high-performance"
+      });
+    } catch (_) {
+      threeRenderer = null;
+      return false;
+    }
 
-  /* ------------------------------------------------------------------
-   * 3. Tactile Blend-Mode Spring Cursor
-   * ------------------------------------------------------------------ */
-  const cursor = document.getElementById("cursor");
-  const cursorLabel = document.getElementById("cursor-label");
-  let cx = -100;
-  let cy = -100;
-  let ctxX = -100;
-  let ctxY = -100;
-  let cursorVisible = false;
+    const dpr = Math.min(window.devicePixelRatio || 1, isLowEnd ? 1 : 1.5);
+    threeRenderer.setPixelRatio(dpr);
+    threeRenderer.setSize(window.innerWidth, window.innerHeight, false);
 
-  if (finePointer) {
-    document.addEventListener(
-      "pointermove",
-      (e) => {
-        ctxX = e.clientX;
-        ctxY = e.clientY;
-        ptx = Math.min(window.innerWidth - 330, Math.max(20, e.clientX + 54));
-        pty = Math.min(window.innerHeight - 190, Math.max(20, e.clientY - 76));
-
-        if (!cursorVisible) {
-          cursorVisible = true;
-          cx = ctxX;
-          cy = ctxY;
-          px = ptx;
-          py = pty;
-          cursor?.classList.add("is-visible");
-        }
-      },
-      { passive: true }
+    threeScene = new THREE.Scene();
+    threeCamera = new THREE.PerspectiveCamera(
+      46,
+      window.innerWidth / Math.max(1, window.innerHeight),
+      0.1,
+      80
     );
+    threeCamera.position.set(0, 0, 12);
 
-    document.addEventListener("pointerleave", () => {
-      cursorVisible = false;
-      cursor?.classList.remove("is-visible");
-      hidePreview();
+    const amb = new THREE.AmbientLight(0xfff8ec, 0.92);
+    const dir = new THREE.DirectionalLight(0xfffaf0, 0.55);
+    dir.position.set(6, 10, 12);
+    threeScene.add(amb, dir);
+
+    const palette = [0xfffcf6, 0xede2cf, 0xd62828, 0x141210, 0xf7e39b];
+    const count = isLowEnd ? 12 : 24;
+
+    for (let i = 0; i < count; i++) {
+      const w = 0.65 + ((i * 37) % 100) / 70;
+      const h = 0.4 + ((i * 53) % 100) / 85;
+      const geom = new THREE.PlaneGeometry(w, h, 3, 2);
+
+      // Slight physical paper curl on vertices
+      const pos = geom.attributes.position;
+      for (let k = 0; k < pos.count; k++) {
+        const vx = pos.getX(k);
+        const vy = pos.getY(k);
+        pos.setZ(k, Math.sin(vx * 1.4 + i) * 0.08 + Math.cos(vy * 1.2) * 0.06);
+      }
+      geom.computeVertexNormals();
+
+      const color = palette[i % palette.length];
+      const mat = new THREE.MeshStandardMaterial({
+        color,
+        roughness: 0.96,
+        metalness: 0.0,
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: color === 0x141210 ? 0.16 : color === 0xd62828 ? 0.28 : 0.62
+      });
+
+      const mesh = new THREE.Mesh(geom, mat);
+      const side = i % 2 === 0 ? -1 : 1;
+      mesh.position.set(
+        side * (3.6 + ((i * 19) % 10) * 0.65),
+        ((i * 29) % 18) - 9,
+        -2.5 - (i % 6) * 2.1
+      );
+      mesh.rotation.set(
+        ((i * 17) % 10) * 0.12 - 0.5,
+        ((i * 23) % 10) * 0.16 - 0.6,
+        ((i * 41) % 10) * 0.28 - 1.2
+      );
+      mesh.userData = {
+        baseX: mesh.position.x,
+        baseY: mesh.position.y,
+        baseZ: mesh.position.z,
+        speed: 0.4 + (i % 5) * 0.16,
+        phase: i * 1.15
+      };
+
+      threeScene.add(mesh);
+      paperMeshes.push(mesh);
+    }
+
+    // Handle WebGL context loss gracefully
+    sceneCanvas.addEventListener("webglcontextlost", (e) => {
+      e.preventDefault();
+      usingThree = false;
     });
 
-    document.addEventListener("pointerover", (e) => {
-      const target = e.target;
-      const labeled = target?.closest?.("[data-cursor-label]");
-      const interactive = target?.closest?.("a, button");
+    return true;
+  }
 
-      if (labeled && cursor && cursorLabel) {
-        cursorLabel.textContent = labeled.dataset.cursorLabel;
-        cursor.classList.add("is-labeled");
-        cursor.classList.remove("is-link");
-      } else if (interactive && cursor) {
-        cursor.classList.add("is-link");
-        cursor.classList.remove("is-labeled");
-      } else if (cursor) {
-        cursor.classList.remove("is-link", "is-labeled");
+  function initFallback2D() {
+    if (!sceneCanvas) return;
+    fallbackCtx = sceneCanvas.getContext("2d");
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    sceneCanvas.width = Math.round(window.innerWidth * dpr);
+    sceneCanvas.height = Math.round(window.innerHeight * dpr);
+    fallbackCtx?.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const colors = ["#FFFCF6", "#EAE0CF", "#D62828", "#F7E39B", "#141210"];
+    const count = isLowEnd ? 10 : 18;
+    fallbackScraps = Array.from({ length: count }, (_, i) => ({
+      x: ((i * 97) % 100) / 100,
+      y: ((i * 53) % 100) / 100,
+      w: 22 + (i % 4) * 14,
+      h: 14 + (i % 3) * 12,
+      rot: (i * 0.7) % Math.PI,
+      color: colors[i % colors.length],
+      alpha: colors[i % colors.length] === "#141210" ? 0.12 : colors[i % colors.length] === "#D62828" ? 0.28 : 0.6,
+      depth: 0.4 + (i % 4) * 0.35
+    }));
+  }
+
+  usingThree = initThreePaper();
+  if (!usingThree) {
+    initFallback2D();
+    if (engineBadge) engineBadge.textContent = "CANVAS 2D FALLBACK · GSAP · LENIS";
+  }
+
+  function onResize() {
+    if (usingThree && threeRenderer && threeCamera) {
+      const dpr = Math.min(window.devicePixelRatio || 1, isLowEnd ? 1 : 1.5);
+      threeRenderer.setPixelRatio(dpr);
+      threeRenderer.setSize(window.innerWidth, window.innerHeight, false);
+      threeCamera.aspect = window.innerWidth / Math.max(1, window.innerHeight);
+      threeCamera.updateProjectionMatrix();
+    } else if (fallbackCtx && sceneCanvas) {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      sceneCanvas.width = Math.round(window.innerWidth * dpr);
+      sceneCanvas.height = Math.round(window.innerHeight * dpr);
+      fallbackCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+  }
+  window.addEventListener("resize", onResize);
+
+  let tScene = 0;
+  function renderPaperScene() {
+    if (!reducedMotion) tScene += 0.012;
+
+    if (usingThree && threeRenderer && threeScene && threeCamera) {
+      // Scroll-driven camera flythrough through Z layers + subtle whip bank
+      const targetZ = 12 - scrollProg * 6.5;
+      const targetY = -scrollProg * 2.2;
+      threeCamera.position.z += (targetZ - threeCamera.position.z) * 0.08;
+      threeCamera.position.y += (targetY - threeCamera.position.y) * 0.08;
+      threeCamera.position.x += (pointerX * 1.1 - threeCamera.position.x) * 0.06;
+      const bank = reducedMotion ? 0 : Math.max(-0.04, Math.min(0.04, -scrollVel * 0.0012));
+      threeCamera.rotation.z += (bank - threeCamera.rotation.z) * 0.1;
+
+      paperMeshes.forEach((m) => {
+        const d = m.userData;
+        const bob = reducedMotion ? 0 : Math.sin(tScene * d.speed + d.phase) * 0.35;
+        m.position.y = d.baseY + bob + scrollProg * 6.5;
+        if (!reducedMotion) {
+          m.rotation.z += 0.0012 * d.speed;
+          m.rotation.y += 0.001 * d.speed;
+        }
+      });
+
+      threeRenderer.render(threeScene, threeCamera);
+    } else if (fallbackCtx) {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      fallbackCtx.clearRect(0, 0, w, h);
+      fallbackScraps.forEach((s) => {
+        const sy = ((s.y * h - scrollProg * h * s.depth) % h + h) % h;
+        const sx = s.x * w + pointerX * 26 * s.depth;
+        fallbackCtx.save();
+        fallbackCtx.translate(sx, sy);
+        fallbackCtx.rotate(s.rot + (reducedMotion ? 0 : Math.sin(tScene + s.rot) * 0.08));
+        fallbackCtx.globalAlpha = s.alpha;
+        fallbackCtx.fillStyle = s.color;
+        fallbackCtx.strokeStyle = "#141210";
+        fallbackCtx.lineWidth = 1.5;
+        fallbackCtx.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
+        fallbackCtx.strokeRect(-s.w / 2, -s.h / 2, s.w, s.h);
+        fallbackCtx.restore();
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * 4. Pointer 3D Peel-and-Lift Cards (Mouse + Touch + Keyboard)
+   * ------------------------------------------------------------------ */
+  function bindPeelCards() {
+    document.querySelectorAll(".peel-card").forEach((card) => {
+      const maxDeg = Number(card.dataset.peel || 5);
+      if (finePointer && !reducedMotion) {
+        card.addEventListener("pointermove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const rx = (e.clientX - rect.left) / Math.max(1, rect.width);
+          const ry = (e.clientY - rect.top) / Math.max(1, rect.height);
+          const rotY = (rx - 0.5) * maxDeg * 2;
+          const rotX = (0.5 - ry) * maxDeg * 2;
+          card.style.transform = `perspective(900px) rotateX(${rotX.toFixed(1)}deg) rotateY(${rotY.toFixed(1)}deg) translate(-2px, -6px)`;
+        });
+        card.addEventListener("pointerleave", () => {
+          card.style.transform = "";
+        });
+      }
+      // Subtle press lift on touch devices
+      if (!finePointer && !reducedMotion) {
+        card.addEventListener("touchstart", () => {
+          card.style.transform = "translate(-2px, -5px) scale(1.01)";
+        }, { passive: true });
+        card.addEventListener("touchend", () => {
+          card.style.transform = "";
+        }, { passive: true });
       }
     });
   }
 
   /* ------------------------------------------------------------------
-   * 4. Copy Email Micro-Interaction
+   * 5. Copy Email Stamp Interaction
    * ------------------------------------------------------------------ */
   const copyBtn = document.getElementById("copy-email");
-  if (copyBtn) copyBtn.dataset.cursorLabel = "COPY";
+  const copyLabel = document.getElementById("copy-label");
   let copyTimer = null;
 
   copyBtn?.addEventListener("click", async () => {
@@ -374,338 +493,224 @@
       ta.style.opacity = "0";
       document.body.appendChild(ta);
       ta.select();
-      try {
-        document.execCommand("copy");
-      } catch (__) {
-        /* ignore */
-      }
+      try { document.execCommand("copy"); } catch (__) { /* ignore */ }
       ta.remove();
     }
-    copyBtn.textContent = "Copied";
     copyBtn.classList.add("is-copied");
-    if (cursorLabel) cursorLabel.textContent = "DONE";
+    if (copyLabel) copyLabel.textContent = "COPIED!";
     clearTimeout(copyTimer);
     copyTimer = setTimeout(() => {
-      copyBtn.textContent = "Copy address";
       copyBtn.classList.remove("is-copied");
-      if (cursorLabel && copyBtn.matches(":hover")) cursorLabel.textContent = "COPY";
+      if (copyLabel) copyLabel.textContent = "COPY";
     }, 1800);
   });
 
   /* ------------------------------------------------------------------
-   * 5. Obsidian Gallery Spotlight
+   * 6. Lenis Smooth Scroll + GSAP ScrollTrigger + AE Motion Choreography
    * ------------------------------------------------------------------ */
-  const spotlightBand = document.getElementById("skills");
-  if (spotlightBand && finePointer) {
-    spotlightBand.addEventListener(
-      "pointermove",
-      (e) => {
-        const rect = spotlightBand.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
-        const y = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
-        spotlightBand.style.setProperty("--spot-x", `${x.toFixed(1)}%`);
-        spotlightBand.style.setProperty("--spot-y", `${y.toFixed(1)}%`);
-      },
-      { passive: true }
-    );
-  }
+  const progressFill = document.getElementById("progress-fill");
+  const frameStamp = document.getElementById("frame-stamp");
+  const stampChapter = document.getElementById("stamp-chapter");
+  const stampPct = document.getElementById("stamp-pct");
+  const ribbonTrack = document.getElementById("ribbon-track");
+  const cameraRig = document.getElementById("camera-rig");
+  const chapterEls = Array.from(document.querySelectorAll("section[data-chapter]"));
 
-  /* ------------------------------------------------------------------
-   * 6. Ambient Reactive Ink-Thread Canvas (Band 0 — Paper Hero)
-   *    Pure delicate hairlines that bend softly around pointer + click ripples
-   * ------------------------------------------------------------------ */
-  const canvas = document.getElementById("ambient-canvas");
-  const ctx = canvas ? canvas.getContext("2d") : null;
-  const posterBand = document.querySelector(".poster-band");
+  let lastY = window.scrollY;
+  let ribbonDrift = 0;
+  let lenis = null;
 
-  let cw = 0;
-  let ch = 0;
-  let tCanvas = 0;
-  const ripples = [];
-  const heroPtr = { x: 0.5, y: 0.48, tx: 0.5, ty: 0.48, active: false };
-
-  function resizeCanvas() {
-    if (!canvas || !ctx) return;
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    cw = Math.max(1, Math.round(rect.width));
-    ch = Math.max(1, Math.round(rect.height));
-    canvas.width = Math.round(cw * dpr);
-    canvas.height = Math.round(ch * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-
-  if (canvas && ctx) {
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
-
-    if (posterBand) {
-      posterBand.addEventListener(
-        "pointermove",
-        (e) => {
-          const rect = canvas.getBoundingClientRect();
-          heroPtr.tx = (e.clientX - rect.left) / Math.max(1, rect.width);
-          heroPtr.ty = (e.clientY - rect.top) / Math.max(1, rect.height);
-          heroPtr.active = true;
-        },
-        { passive: true }
-      );
-      posterBand.addEventListener("pointerleave", () => {
-        heroPtr.active = false;
-      });
-      posterBand.addEventListener("pointerdown", (e) => {
-        if (e.target.closest?.("a, button")) return;
-        const rect = canvas.getBoundingClientRect();
-        ripples.push({
-          x: e.clientX - rect.left,
-          y: e.clientY - rect.top,
-          r: 8,
-          alpha: 0.32
-        });
-        if (ripples.length > 5) ripples.shift();
-      });
-    }
-  }
-
-  function drawHeroCanvas() {
-    if (!canvas || !ctx) return;
-    ctx.clearRect(0, 0, cw, ch);
-
-    heroPtr.x += (heroPtr.tx - heroPtr.x) * 0.08;
-    heroPtr.y += (heroPtr.ty - heroPtr.y) * 0.08;
-
-    const pxHero = heroPtr.x * cw;
-    const pyHero = heroPtr.y * ch;
-    const threads = 16;
-
-    for (let i = 0; i < threads; i++) {
-      const frac = i / (threads - 1);
-      const baseY = ch * (0.08 + frac * 0.8);
-      const isCobalt = i === 8;
-
-      ctx.beginPath();
-      ctx.strokeStyle = isCobalt
-        ? "rgba(26, 66, 216, 0.2)"
-        : "rgba(14, 14, 14, 0.055)";
-      ctx.lineWidth = isCobalt ? 1.15 : 0.75;
-
-      const steps = 42;
-      for (let s = 0; s <= steps; s++) {
-        const u = s / steps;
-        const x = u * cw;
-        const dx = x - pxHero;
-        const dy = baseY - pyHero;
-        const dist = Math.hypot(dx, dy);
-
-        const breathe = Math.sin(u * 4.2 + tCanvas * 0.55 + frac * 2.4) * 5;
-        const bend =
-          Math.exp(-(dist * dist) / (cw * cw * 0.032)) *
-          (dy >= 0 ? 1 : -1) *
-          (heroPtr.active ? 22 : 6);
-
-        let rippleShift = 0;
-        for (let r = 0; r < ripples.length; r++) {
-          const rp = ripples[r];
-          const rd = Math.hypot(x - rp.x, baseY - rp.y) - rp.r;
-          if (Math.abs(rd) < 60) {
-            rippleShift += Math.sin((rd / 60) * Math.PI) * rp.alpha * 18;
-          }
-        }
-
-        const y = baseY + breathe + bend + rippleShift;
-        if (s === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-
-    // Concentric crisp click ripples
-    for (let r = ripples.length - 1; r >= 0; r--) {
-      const rp = ripples[r];
-      ctx.beginPath();
-      ctx.strokeStyle = `rgba(26, 66, 216, ${rp.alpha.toFixed(3)})`;
-      ctx.lineWidth = 1.1;
-      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-      ctx.stroke();
-      rp.r += 4.6;
-      rp.alpha *= 0.962;
-      if (rp.alpha < 0.01) ripples.splice(r, 1);
-    }
-
-    tCanvas += 0.016;
-  }
-
-  /* ------------------------------------------------------------------
-   * 7. Scroll-Velocity Kinetic Physics & Exhibition Telemetry
-   * ------------------------------------------------------------------ */
-  const scrollLine = document.getElementById("scroll-line");
-  const scrollBar = document.getElementById("scroll-bar");
-  const telemetry = document.getElementById("telemetry");
-  const telemetryChapter = document.getElementById("telemetry-chapter");
-  const telemetryPct = document.getElementById("telemetry-pct");
-  const kineticTrack = document.getElementById("kinetic-track");
-  const kineticSkew = document.getElementById("kinetic-skew");
-  const heroFirst = document.getElementById("hero-first");
-  const heroLast = document.getElementById("hero-last");
-  const heroWatermark = document.getElementById("hero-watermark");
-  const closingEcho = document.getElementById("closing-echo");
-  const darkBands = Array.from(document.querySelectorAll(".surface-obsidian, .surface-cobalt"));
-  const chapterSections = Array.from(document.querySelectorAll("section[data-chapter]"));
-
-  let lastScrollY = window.scrollY;
-  let velocity = 0;
-  let smoothSkew = 0;
-  let smoothTrackX = 0;
-
-  function updateChapterUI() {
+  function updateHUD() {
     const y = window.scrollY;
     const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, y / max));
+    scrollProg = Math.min(1, Math.max(0, y / max));
 
-    if (scrollBar) scrollBar.style.transform = `scaleX(${ratio})`;
-    if (telemetryPct) {
-      telemetryPct.textContent = `${String(Math.round(ratio * 100)).padStart(3, "0")}%`;
-    }
+    if (progressFill) progressFill.style.transform = `scaleX(${scrollProg.toFixed(3)})`;
+    if (stampPct) stampPct.textContent = `${String(Math.round(scrollProg * 100)).padStart(2, "0")}%`;
+    frameStamp?.classList.toggle("is-visible", y > 100);
 
-    const overDarkTop = darkBands.some((b) => {
-      const rect = b.getBoundingClientRect();
-      return rect.top <= 4 && rect.bottom >= 4;
-    });
-    scrollLine?.classList.toggle("is-inverted", overDarkTop);
-
-    telemetry?.classList.toggle("is-shown", y > 120);
-
-    const overDarkBottom = darkBands.some((b) => {
-      const rect = b.getBoundingClientRect();
-      return rect.top <= window.innerHeight - 16 && rect.bottom >= window.innerHeight - 36;
-    });
-    telemetry?.classList.toggle("is-light", overDarkBottom);
-
-    let activeChapter = chapterSections[0]?.dataset.chapter || "00 / INTRO";
+    let ch = chapterEls[0]?.dataset.chapter || "CH.00";
     const mid = window.innerHeight * 0.45;
-    chapterSections.forEach((sec) => {
-      const rect = sec.getBoundingClientRect();
-      if (rect.top <= mid) activeChapter = sec.dataset.chapter || activeChapter;
+    chapterEls.forEach((sec) => {
+      if (sec.getBoundingClientRect().top <= mid) ch = sec.dataset.chapter || ch;
     });
-    if (telemetryChapter && telemetryChapter.textContent !== activeChapter) {
-      telemetryChapter.textContent = activeChapter;
-    }
+    if (stampChapter && stampChapter.textContent !== ch) stampChapter.textContent = ch;
   }
 
-  /* ------------------------------------------------------------------
-   * 8. Main 60fps Animation Loop (Cursor, Preview, Velocity, Canvas)
-   * ------------------------------------------------------------------ */
-  function frame() {
-    const y = window.scrollY;
-    const dy = y - lastScrollY;
-    lastScrollY = y;
+  function initMotion() {
+    const hasGSAP = typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined";
+    const hasLenis = typeof window.Lenis !== "undefined";
 
-    // Velocity damping for kinetic ribbon skew
-    velocity = velocity * 0.84 + dy * 0.16;
-    const targetSkew = reducedMotion ? 0 : Math.max(-10, Math.min(10, -velocity * 0.28));
-    smoothSkew += (targetSkew - smoothSkew) * 0.14;
+    if (hasGSAP) {
+      gsap.registerPlugin(ScrollTrigger);
+    }
 
-    if (!reducedMotion) {
-      const targetX = -((y * 0.42) % 1400);
-      smoothTrackX += (targetX - smoothTrackX) * 0.22;
-
-      if (kineticTrack) {
-        kineticTrack.style.transform = `translate3d(${smoothTrackX.toFixed(1)}px, 0, 0)`;
-      }
-      if (kineticSkew) {
-        kineticSkew.style.transform = `skewX(${smoothSkew.toFixed(2)}deg)`;
-      }
-
-      // Subtle opposing counter-drift on opening hero lines once scrolled
-      if (y < window.innerHeight * 1.1 && document.body.classList.contains("is-ready")) {
-        if (y > 4) {
-          const shift = Math.min(y * 0.08, 48);
-          if (heroFirst) heroFirst.style.transform = `translate3d(${(-shift * 0.55).toFixed(1)}px, 0, 0)`;
-          if (heroLast) heroLast.style.transform = `translate3d(${(shift * 0.7).toFixed(1)}px, 0, 0)`;
-        } else if (heroFirst && heroFirst.style.transform) {
-          heroFirst.style.transform = "";
-          if (heroLast) heroLast.style.transform = "";
-        }
-        if (heroWatermark) {
-          heroWatermark.style.transform = `translate3d(0, ${(y * 0.15).toFixed(1)}px, 0) rotate(${(y * 0.025).toFixed(2)}deg)`;
-        }
-      }
-
-      // Drifting hollow echo behind Klein Blue closing poster
-      if (closingEcho) {
-        const cRect = closingEcho.parentElement?.getBoundingClientRect();
-        if (cRect && cRect.top < window.innerHeight) {
-          const offset = (window.innerHeight - cRect.top) * 0.14;
-          closingEcho.style.transform = `translate3d(${(-offset * 0.55).toFixed(1)}px, ${(offset * 0.12).toFixed(1)}px, 0)`;
-        }
-      }
-
-      if (window.scrollY < window.innerHeight * 1.2) {
-        drawHeroCanvas();
+    if (hasLenis && !reducedMotion) {
+      lenis = new Lenis({
+        duration: 1.05,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 1.5
+      });
+      if (hasGSAP) {
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+      } else {
+        const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+        requestAnimationFrame(raf);
       }
     }
 
-    // Spring cursor
-    if (cursor && finePointer && cursorVisible) {
-      cx += (ctxX - cx) * 0.2;
-      cy += (ctxY - cy) * 0.2;
-      cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
-    }
+    // Back-to-top anchor smooth jump with Lenis
+    document.getElementById("back-top")?.addEventListener("click", (e) => {
+      if (lenis) {
+        e.preventDefault();
+        lenis.scrollTo(0, { duration: 1.1 });
+      }
+    });
 
-    // Spring floating project preview plate
-    if (preview && finePointer && (previewActive || Math.abs(ptx - px) > 0.5)) {
-      const dxp = ptx - px;
-      px += dxp * 0.14;
-      py += (pty - py) * 0.14;
-      prot += (Math.max(-6, Math.min(6, dxp * 0.08)) - prot) * 0.14;
-      preview.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0) rotate(${prot.toFixed(2)}deg)`;
-    }
-
-    updateChapterUI();
-    requestAnimationFrame(frame);
-  }
-
-  /* ------------------------------------------------------------------
-   * 9. Scroll-Reveal Choreography
-   * ------------------------------------------------------------------ */
-  function initReveals() {
-    const els = Array.from(document.querySelectorAll(".js-enter"));
-    if (reducedMotion || !("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-in"));
+    if (!hasGSAP || reducedMotion) {
+      const hl = document.getElementById("about-hl");
+      if (hl) hl.style.setProperty("--hl", "1");
+      document.body.classList.remove("is-entering");
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-in");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.04, rootMargin: "0px 0px 90px 0px" }
-    );
+    // Opening AE slam-in + single subtle impact flash beat
+    const tl = gsap.timeline({
+      onComplete: () => document.body.classList.remove("is-entering")
+    });
 
-    els.forEach((el) => observer.observe(el));
+    tl.from("#hero-role-wrap", { y: -34, rotation: -9, opacity: 0, duration: 0.42, ease: "back.out(2)" })
+      .from("#hero-first", { x: -70, rotation: -6, opacity: 0, duration: 0.46, ease: "power4.out" }, "-=0.26")
+      .from("#hero-last", { x: 80, rotation: 6, opacity: 0, duration: 0.48, ease: "power4.out" }, "-=0.3")
+      .to("#impact-flash", { opacity: 0.85, duration: 0.055, ease: "none" }, "-=0.14")
+      .to("#impact-flash", { opacity: 0, duration: 0.14, ease: "power2.out" })
+      .fromTo(cameraRig, { x: -4, y: 3 }, { x: 0, y: 0, duration: 0.22, ease: "elastic.out(1, 0.35)" }, "-=0.18")
+      .from(".hero-splash", { scale: 0.65, rotation: -18, opacity: 0, duration: 0.5, ease: "back.out(1.8)" }, "-=0.35")
+      .from(".hero-strip", { y: 36, opacity: 0, duration: 0.42, ease: "power3.out" }, "-=0.28");
+
+    // Scroll-scrubbed red highlighter sweep in About
+    const hl = document.getElementById("about-hl");
+    if (hl) {
+      gsap.to(hl, {
+        "--hl": 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: "#about",
+          start: "top 75%",
+          end: "top 28%",
+          scrub: 0.6
+        }
+      });
+    }
+
+    // Manga spread paper slam-ins (safe immediateRender: false so mid-page refresh stays visible)
+    gsap.utils.toArray(".manga-panel, .sticky-note").forEach((el, i) => {
+      gsap.from(el, {
+        y: 44,
+        opacity: 0,
+        rotation: i % 2 === 0 ? -4 : 4,
+        duration: 0.62,
+        ease: "back.out(1.4)",
+        clearProps: "opacity",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true }
+      });
+    });
+
+    // Skills cut-out cards staggered slap-in
+    gsap.from(".skill-card", {
+      y: 56,
+      scale: 0.94,
+      opacity: 0,
+      stagger: 0.1,
+      duration: 0.58,
+      ease: "back.out(1.6)",
+      clearProps: "opacity",
+      scrollTrigger: { trigger: "#skills-deck", start: "top 85%", once: true }
+    });
+
+    // Interests whip-pan alternating left/right slam
+    gsap.utils.toArray(".interest-panel").forEach((el, idx) => {
+      gsap.from(el, {
+        x: idx % 2 === 0 ? -52 : 52,
+        opacity: 0,
+        duration: 0.56,
+        ease: "power3.out",
+        clearProps: "opacity",
+        scrollTrigger: { trigger: el, start: "top 88%", once: true }
+      });
+    });
+
+    // Projects manga card deck stagger
+    gsap.from(".project-card", {
+      y: 62,
+      scale: 0.95,
+      opacity: 0,
+      stagger: 0.12,
+      duration: 0.6,
+      ease: "back.out(1.5)",
+      clearProps: "opacity",
+      scrollTrigger: { trigger: "#projects-collage", start: "top 85%", once: true }
+    });
+
+    // Closing red sheet card lift
+    gsap.from(".closing-card", {
+      y: 48,
+      scale: 0.96,
+      opacity: 0,
+      duration: 0.65,
+      ease: "power3.out",
+      clearProps: "opacity",
+      scrollTrigger: { trigger: "#contact", start: "top 84%", once: true }
+    });
+
+    // Ensure accurate triggers after fonts load or mid-page refresh
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => ScrollTrigger.refresh());
+    } else {
+      window.addEventListener("load", () => ScrollTrigger.refresh());
+    }
+  }
+
+  /* ------------------------------------------------------------------
+   * 7. Pointer Tracking + Main Animation Loop
+   * ------------------------------------------------------------------ */
+  if (finePointer) {
+    document.addEventListener("pointermove", (e) => {
+      pointerX = (e.clientX / Math.max(1, window.innerWidth) - 0.5) * 2;
+      pointerY = (e.clientY / Math.max(1, window.innerHeight) - 0.5) * 2;
+    }, { passive: true });
+  }
+
+  function loop() {
+    const y = window.scrollY;
+    scrollVel = scrollVel * 0.8 + (y - lastY) * 0.2;
+    lastY = y;
+
+    if (!reducedMotion && ribbonTrack) {
+      ribbonDrift += 0.68 + Math.min(4.5, Math.abs(scrollVel) * 0.18);
+      const half = Math.max(600, ribbonTrack.scrollWidth * 0.5);
+      ribbonTrack.style.transform = `translate3d(${(-(ribbonDrift % half)).toFixed(1)}px, 0, 0)`;
+    }
+
+    updateHUD();
+    renderPaperScene();
+    requestAnimationFrame(loop);
   }
 
   hydrate();
-  updateChapterUI();
-  initReveals();
+  bindPeelCards();
+  updateHUD();
+  initMotion();
 
   if (reducedMotion) {
-    document.body.classList.remove("is-loading");
-    document.body.classList.add("is-ready");
-    drawHeroCanvas();
-    window.addEventListener("scroll", updateChapterUI, { passive: true });
+    renderPaperScene();
+    window.addEventListener("scroll", updateHUD, { passive: true });
   } else {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        document.body.classList.remove("is-loading");
-        document.body.classList.add("is-ready");
-      });
-    });
-    requestAnimationFrame(frame);
+    requestAnimationFrame(loop);
   }
 })();

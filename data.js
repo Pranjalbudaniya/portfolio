@@ -1,15 +1,16 @@
 /**
  * PORTFOLIO CONTENT — PRANJAL BUDANIYA
- * Single source of truth for all copy and links on the site.
+ * Real content only — zero placeholder filler.
  */
 
 window.PORTFOLIO = {
   firstName: "Pranjal",
   lastName: "Budaniya",
+  monogram: "PB",
   role: "Android Apps & UI",
   location: "India",
   year: "2026",
-  ribbonText: "PRANJAL — ANDROID & UI — 2026 —",
+  ribbonText: "PRANJAL BUDANIYA ★ ANDROID & UI ★ 2026 ★",
   tagline: "Building native Android apps with a soft spot for clean, uncluttered UI.",
 
   about: {
@@ -17,29 +18,60 @@ window.PORTFOLIO = {
     statementHighlight: "Android apps",
     statementSuffix: "and obsessing over how good UI feels.",
     body: "Design and usability matter to me just as much as the code underneath. If an interface feels clunky or flat, I will happily keep refining the spacing, flow, and details until it clicks. Alongside Android projects, I work with Python, C++, HTML, and CSS.",
+    stickyNote: "keep it sharp, fast & ad-free!",
     details: [
-      { label: "Location", value: "India" },
-      { label: "Focus", value: "Android Apps & Interface Design" },
-      { label: "Status", value: "Building & learning" }
+      { label: "BASE", value: "India" },
+      { label: "FOCUS", value: "Android Apps & UI" },
+      { label: "STATE", value: "Building & learning" }
     ]
   },
 
   skills: [
-    { group: "Languages", list: "Python, C++, HTML, CSS" },
-    { group: "Focus", list: "Android apps, UI & interface craft, offline-first utilities" },
-    { group: "Workflow", list: "AI-assisted building, rapid prototyping, Git & GitHub" }
+    {
+      num: "01",
+      stamp: "LANG",
+      group: "Languages",
+      tokens: ["Python", "C++", "HTML", "CSS"],
+      note: "From logic and tooling to structured, responsive layouts.",
+      doodle: "brackets"
+    },
+    {
+      num: "02",
+      stamp: "CRAFT",
+      group: "Focus",
+      tokens: ["Android Apps", "UI Craft", "Material 3", "Offline-First"],
+      note: "Clean flows, dark themes, custom accents, and fast local UX.",
+      doodle: "phone"
+    },
+    {
+      num: "03",
+      stamp: "FLOW",
+      group: "Workflow",
+      tokens: ["AI Workflows", "Prototyping", "Git & GitHub"],
+      note: "Turning rough concepts into working builds quickly and cleanly.",
+      doodle: "bolt"
+    }
   ],
 
   interests: [
     {
+      num: "01",
+      tag: "MOBILE",
+      kanji: "壱",
       title: "Android Apps",
       description: "Shipping fast, ad-free native apps that feel snappy, private, and genuinely useful every day."
     },
     {
+      num: "02",
+      tag: "DESIGN",
+      kanji: "弐",
       title: "UI & Interface Craft",
       description: "Typography, spacing, dark themes, and the tiny interaction details that make software pleasant to use."
     },
     {
+      num: "03",
+      tag: "EXPLORE",
+      kanji: "参",
       title: "AI & Exploration",
       description: "Using modern AI workflows to learn faster, experiment freely, and turn rough ideas into working builds."
     }
@@ -47,30 +79,39 @@ window.PORTFOLIO = {
 
   projects: [
     {
+      num: "01",
       title: "Drift Stream",
       description: "Native Android client for Stremio addons with profiles, torrent streaming, and a libVLC player.",
-      type: "Android · Kotlin",
+      type: "ANDROID · KOTLIN",
+      tags: ["libVLC", "Torrents", "Profiles"],
       year: "2026",
-      url: "https://github.com/Pranjalbudaniya/Drift-Stream"
+      url: "https://github.com/Pranjalbudaniya/Drift-Stream",
+      sketch: "stream"
     },
     {
+      num: "02",
       title: "NexusKit",
       description: "Offline-first Android utility & productivity suite with Material You theming and home widgets.",
-      type: "Android · Kotlin",
+      type: "ANDROID · KOTLIN",
+      tags: ["Compose", "Widgets", "Offline"],
       year: "2026",
-      url: "https://github.com/Pranjalbudaniya/NexusKit"
+      url: "https://github.com/Pranjalbudaniya/NexusKit",
+      sketch: "kit"
     },
     {
+      num: "03",
       title: "NexusSave",
       description: "Offline-first personal finance & expense tracking Android app built with Jetpack Compose, Room, and Material 3.",
-      type: "Android · Kotlin",
+      type: "ANDROID · KOTLIN",
+      tags: ["Room DB", "Material 3", "Local"],
       year: "2026",
-      url: "https://github.com/Pranjalbudaniya/expense-tracker"
+      url: "https://github.com/Pranjalbudaniya/expense-tracker",
+      sketch: "save"
     }
   ],
 
   contact: {
-    heading: "Get in touch.",
+    heading: "GET IN TOUCH!",
     lead: "Always happy to talk Android apps, UI, or new ideas — drop a note anytime.",
     email: "budaniyapranjal@gmail.com",
     links: [
