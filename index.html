@@ -19,16 +19,41 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="is-loading">
   <!-- Subtle scroll depth rule (non-interactive) -->
   <div class="scroll-line" id="scroll-line" aria-hidden="true">
     <div class="scroll-line__bar" id="scroll-bar"></div>
   </div>
 
+  <!-- Tactile blend-mode cursor (desktop pointer only) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__label" id="cursor-label"></span>
+  </div>
+
+  <!-- Floating exhibition chapter readout (bottom-right, non-interactive) -->
+  <div class="telemetry" id="telemetry" aria-hidden="true">
+    <span class="telemetry__chapter" id="telemetry-chapter">00 / INTRO</span>
+    <span class="telemetry__sep">—</span>
+    <span class="telemetry__pct" id="telemetry-pct">000%</span>
+  </div>
+
+  <!-- Floating typographic preview plate for Projects index (desktop hover) -->
+  <div class="project-preview" id="project-preview" aria-hidden="true">
+    <div class="project-preview__top">
+      <span class="project-preview__num" id="preview-num">01</span>
+      <span class="project-preview__badge" id="preview-badge">GITHUB ↗</span>
+    </div>
+    <p class="project-preview__title" id="preview-title">Drift Stream</p>
+    <p class="project-preview__stack" id="preview-stack">Android · Kotlin</p>
+    <p class="project-preview__slug" id="preview-slug">Pranjalbudaniya/Drift-Stream</p>
+  </div>
+
   <main id="top">
-    <!-- BAND 0: OPENING POSTER (Paper, Zero Top Buttons, Zero Images) -->
-    <section class="poster-band surface-paper" aria-label="Introduction">
-      <div class="container">
+    <!-- BAND 0: OPENING POSTER (Paper, Zero Top Buttons, Zero Images, Reactive Ink Canvas) -->
+    <section class="poster-band surface-paper" data-chapter="00 / INTRO" aria-label="Introduction">
+      <canvas class="ambient-canvas" id="ambient-canvas" aria-hidden="true"></canvas>
+
+      <div class="container poster-band__content">
         <div class="masthead">
           <span class="masthead__item" id="masthead-name">Pranjal Budaniya</span>
           <span class="masthead__item masthead__mono" id="masthead-year">2026</span>
@@ -37,13 +62,17 @@
         <div class="hero">
           <div class="hero__type-wrap">
             <h1 class="hero__title" id="hero-title">
-              <span class="hero__word hero__word--solid" id="hero-first">Pranjal</span>
-              <span class="hero__word hero__word--outline" id="hero-last">Budaniya</span>
+              <span class="hero__mask">
+                <span class="hero__word hero__word--solid" id="hero-first">Pranjal</span>
+              </span>
+              <span class="hero__mask">
+                <span class="hero__word hero__word--outline" id="hero-last">Budaniya</span>
+              </span>
             </h1>
             <span class="hero__index" aria-hidden="true" id="hero-watermark">01</span>
           </div>
 
-          <div class="hero__rule"></div>
+          <div class="hero__rule" id="hero-rule"></div>
 
           <div class="grid-row hero__meta-row">
             <div class="col-label">
@@ -60,14 +89,16 @@
         </div>
       </div>
 
-      <!-- Scroll-Scrubbed Kinetic Type Ribbon -->
+      <!-- Scroll-Velocity Kinetic Type Ribbon -->
       <div class="kinetic-strip" aria-hidden="true">
-        <div class="kinetic-strip__track" id="kinetic-track"></div>
+        <div class="kinetic-strip__skew" id="kinetic-skew">
+          <div class="kinetic-strip__track" id="kinetic-track"></div>
+        </div>
       </div>
     </section>
 
-    <!-- BAND 1: ABOUT (Crisp Alabaster Paper) -->
-    <section class="band surface-paper" id="about" aria-labelledby="heading-about">
+    <!-- BAND 1: ABOUT (Crisp Alabaster Paper + Subtle Paper Grain) -->
+    <section class="band surface-paper band--textured" id="about" data-chapter="01 / ABOUT" aria-labelledby="heading-about">
       <div class="container">
         <div class="grid-row">
           <div class="col-label">
@@ -85,9 +116,10 @@
       </div>
     </section>
 
-    <!-- BAND 2: SKILLS (Full-Bleed Obsidian Inversion) -->
-    <section class="band surface-obsidian" id="skills" aria-labelledby="heading-skills">
-      <div class="container">
+    <!-- BAND 2: SKILLS (Full-Bleed Obsidian + Live Gallery Spotlight) -->
+    <section class="band surface-obsidian spotlight-band" id="skills" data-chapter="02 / SKILLS" aria-labelledby="heading-skills">
+      <div class="spotlight-layer" id="skills-spotlight" aria-hidden="true"></div>
+      <div class="container spotlight-band__content">
         <div class="grid-row">
           <div class="col-label">
             <h2 class="band__label" id="heading-skills">
@@ -102,8 +134,8 @@
       </div>
     </section>
 
-    <!-- BAND 3: INTERESTS (Paper — Outlined-to-Solid Typographic Numerals) -->
-    <section class="band surface-paper" id="interests" aria-labelledby="heading-interests">
+    <!-- BAND 3: INTERESTS (Paper — Sculptural Outlined-to-Solid Numerals) -->
+    <section class="band surface-paper band--textured" id="interests" data-chapter="03 / INTERESTS" aria-labelledby="heading-interests">
       <div class="container">
         <div class="grid-row">
           <div class="col-label">
@@ -119,8 +151,8 @@
       </div>
     </section>
 
-    <!-- BAND 4: PROJECTS (Paper — Architectural Index Table) -->
-    <section class="band band--tight-top surface-paper" id="projects" aria-labelledby="heading-projects">
+    <!-- BAND 4: PROJECTS (Paper — Architectural Index with Floating Spec Preview) -->
+    <section class="band band--tight-top surface-paper band--textured" id="projects" data-chapter="04 / PROJECTS" aria-labelledby="heading-projects">
       <div class="container">
         <div class="grid-row">
           <div class="col-label">
@@ -143,9 +175,11 @@
       </div>
     </section>
 
-    <!-- BAND 5: CONTACT (Full-Bleed International Klein Blue Closing Poster) -->
-    <section class="band surface-cobalt closing" id="contact" aria-labelledby="heading-contact">
-      <div class="container">
+    <!-- BAND 5: CONTACT (Full-Bleed Klein Blue Poster + Giant Drifting Hollow Echo) -->
+    <section class="band surface-cobalt closing" id="contact" data-chapter="05 / CONTACT" aria-labelledby="heading-contact">
+      <span class="closing__echo" id="closing-echo" aria-hidden="true">HELLO</span>
+
+      <div class="container closing__content">
         <div class="grid-row">
           <div class="col-label">
             <h2 class="band__label" id="heading-contact">
