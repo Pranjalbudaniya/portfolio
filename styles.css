@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PAPER CUT // ANIME EDIT — GIANT PAPER DESK VIRTUAL CAMERA
+   PAPER CUT // COLLAGE PORTFOLIO — STRAIGHT VERTICAL SCROLL
    Pure tactile print & ink: warm paper (#F4EFE6), newsprint (#EAE0CF),
    sumi ink (#141210), stamp red (#D62828), sticky yellow (#F7E39B).
    ZERO glassmorphism, chrome, neon, liquid, or glossy gradients.
@@ -22,7 +22,6 @@
 
   --page-max: 1280px;
   --gutter: clamp(1rem, 3.8vw, 3.25rem);
-  --rail-h: 3.4rem;
   --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -32,11 +31,16 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 html,
 body {
   margin: 0;
   padding: 0;
   width: 100%;
+  height: auto;
   min-height: 100%;
   background-color: var(--paper);
   color: var(--ink);
@@ -45,17 +49,14 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow: hidden;
-  overscroll-behavior: none;
+  overflow-x: clip;
+  overflow-y: auto;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  body:not(.is-reduced) {
-    cursor: none;
-  }
+  body:not(.is-reduced),
   body:not(.is-reduced) a,
-  body:not(.is-reduced) button,
-  body:not(.is-reduced) .draggable {
+  body:not(.is-reduced) button {
     cursor: none;
   }
 }
@@ -87,7 +88,7 @@ button:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   GLOBAL PAPER GRAIN, CRUMPLED FOLDS, 3D CANVAS & INTERACTION LAYERS
+   GLOBAL PAPER GRAIN, CRUMPLED FOLDS, 3D CANVAS & PENCIL LAYER
    -------------------------------------------------------------------------- */
 .paper-grain {
   position: fixed;
@@ -112,7 +113,6 @@ button:focus-visible,
 }
 
 .scene-canvas,
-.splat-canvas,
 .scribble-canvas {
   position: fixed;
   inset: 0;
@@ -125,28 +125,8 @@ button:focus-visible,
   z-index: 3;
 }
 
-.splat-canvas {
-  z-index: 72;
-}
-
 .scribble-canvas {
   z-index: 105;
-}
-
-/* Pushable background-edge torn paper scraps */
-.scrap-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-.fg-scrap {
-  position: absolute;
-  pointer-events: none;
-  will-change: transform;
-  filter: drop-shadow(4px 5px 0 rgba(20, 18, 16, 0.32));
 }
 
 /* Small SVG pencil cursor */
@@ -164,10 +144,6 @@ button:focus-visible,
 
 .pencil-cursor.is-visible {
   opacity: 1;
-}
-
-.pencil-cursor.is-grabbing {
-  transform-origin: 4px 32px;
 }
 
 @media (hover: none), (pointer: coarse) {
@@ -198,213 +174,23 @@ button:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   UNIQUE AE SCENE TRANSITION OVERLAYS
+   NORMAL STRAIGHT VERTICAL PAGE & BANDS
    -------------------------------------------------------------------------- */
-.fx-layer {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  pointer-events: none;
-  overflow: hidden;
-}
-
-/* 0 -> 1: PAPER RIP */
-.fx-rip {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.fx-rip__half {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 56%;
-  background: var(--paper);
-  will-change: transform;
-}
-
-.fx-rip__half--left {
-  left: -6%;
-}
-
-.fx-rip__half--right {
-  right: -6%;
-}
-
-.fx-rip__edge {
-  position: absolute;
-  top: 0;
-  height: 100%;
-  width: 110px;
-}
-
-.fx-rip__edge--right {
-  right: -54px;
-}
-
-.fx-rip__edge--left {
-  left: -54px;
-}
-
-/* 1 -> 2: PAGE FLIP */
-.fx-flip {
-  position: absolute;
-  inset: 0;
-  perspective: 1400px;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.fx-flip__sheet {
-  position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
-  transform-origin: left center;
-  will-change: transform;
-}
-
-.fx-flip__face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, 3vw, 2rem);
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  border: 6px solid var(--ink);
-}
-
-.fx-flip__face--front {
-  background: var(--paper);
-  background-image: radial-gradient(rgba(20, 18, 16, 0.12) 1.5px, transparent 1.5px);
-  background-size: 12px 12px;
-  color: var(--ink);
-}
-
-.fx-flip__face--back {
-  background: var(--sticky);
-  color: var(--red);
-  transform: rotateY(180deg);
-}
-
-/* 2 -> 3: WHIP PAN */
-.fx-whip {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.fx-whip__band {
-  position: absolute;
-  left: -20%;
-  right: -20%;
-  height: 12%;
-  transform: skewX(-18deg);
-}
-
-.fx-whip__band--1 { top: 8%;  background: var(--ink); }
-.fx-whip__band--2 { top: 32%; background: var(--red); height: 10%; }
-.fx-whip__band--3 { top: 58%; background: var(--sticker); height: 8%; border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
-.fx-whip__band--4 { top: 78%; background: var(--ink); height: 14%; }
-
-/* 3 -> 4: ZOOM THROUGH A TORN HOLE */
-.fx-hole {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.fx-hole__svg {
-  width: 100%;
-  height: 100%;
-  transform-origin: center center;
-  will-change: transform;
-}
-
-/* 4 -> 5: INK SPLASH WIPE */
-.fx-splat {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.fx-splat__svg {
-  width: 130vmax;
-  height: 130vmax;
-  transform-origin: center center;
-  will-change: transform;
-}
-
-/* SHORT IMPACT FLASH */
-.impact-flash {
-  position: absolute;
-  inset: 0;
-  background: var(--sticker);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.impact-lines {
-  width: 100%;
-  height: 100%;
-}
-
-/* --------------------------------------------------------------------------
-   GIANT PAPER DESK VIEWPORT & VIRTUAL CAMERA
-   -------------------------------------------------------------------------- */
-.desk-viewport {
-  position: fixed;
-  inset: 0;
+.page {
+  position: relative;
   z-index: 10;
-  overflow: hidden;
-  touch-action: none;
-  user-select: none;
-}
-
-.desk-viewport.is-throwing {
-  cursor: grabbing;
-}
-
-.camera-shake {
-  position: absolute;
-  inset: 0;
-  will-change: transform;
-}
-
-.desk-world {
-  position: absolute;
-  inset: 0;
+  width: 100%;
+  overflow-x: clip;
 }
 
 .scene {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
-  padding-bottom: var(--rail-h);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  overflow: hidden;
-  will-change: transform, opacity;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.scene.is-current {
   opacity: 1;
+  transform: none;
   pointer-events: auto;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  overflow: clip;
 }
 
 .scene--paper {
@@ -425,11 +211,12 @@ button:focus-visible,
   color: var(--sticker);
 }
 
-/* Separate depth layers inside each scene */
+/* Gentle vertical depth layers inside each section */
 .scene-layer {
   position: absolute;
-  inset: -4%;
+  inset: -3rem 0;
   pointer-events: none;
+  overflow: hidden;
   will-change: transform;
 }
 
@@ -439,8 +226,7 @@ button:focus-visible,
   width: 100%;
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: clamp(0.75rem, 2.2vh, 1.5rem) var(--gutter);
-  will-change: transform;
+  padding: 0 var(--gutter);
 }
 
 .container {
@@ -449,6 +235,60 @@ button:focus-visible,
   margin: 0 auto;
   padding-left: var(--gutter);
   padding-right: var(--gutter);
+}
+
+/* Light vertical paper slide-ins (progressive enhancement — visible without JS) */
+.reveal {
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.52s var(--ease-snap), translate 0.58s var(--ease-snap);
+}
+
+.has-motion .reveal:not(.is-in) {
+  opacity: 0;
+  translate: 0 24px;
+}
+
+/* --------------------------------------------------------------------------
+   TORN-PAPER DIVIDERS (visible white fibers + cast shadows, zero seams)
+   -------------------------------------------------------------------------- */
+.torn-divider {
+  position: relative;
+  z-index: 6;
+  display: block;
+  width: 100%;
+  height: clamp(30px, 4.4vw, 58px);
+  line-height: 0;
+  margin-top: -1px;
+  margin-bottom: -1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.torn-divider svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.torn-divider--ink {
+  background: transparent;
+}
+
+.torn-divider--paper {
+  background: var(--ink);
+}
+
+.torn-divider--newsprint {
+  background: transparent;
+}
+
+.torn-divider--from-newsprint {
+  background: var(--newsprint);
+}
+
+.torn-divider--red {
+  background: transparent;
 }
 
 /* Halftone & paper background textures */
@@ -461,10 +301,10 @@ button:focus-visible,
   pointer-events: none;
 }
 
-.bg-halftone--corner-tr { top: -2rem; right: -2rem; mask-image: radial-gradient(circle at top right, #000 18%, transparent 72%); -webkit-mask-image: radial-gradient(circle at top right, #000 18%, transparent 72%); }
+.bg-halftone--corner-tr { top: 0; right: -2rem; mask-image: radial-gradient(circle at top right, #000 18%, transparent 72%); -webkit-mask-image: radial-gradient(circle at top right, #000 18%, transparent 72%); }
 .bg-halftone--corner-bl { bottom: 2rem; left: -2rem; mask-image: radial-gradient(circle at bottom left, #000 18%, transparent 72%); -webkit-mask-image: radial-gradient(circle at bottom left, #000 18%, transparent 72%); }
-.bg-halftone--corner-tl { top: -2rem; left: -2rem; mask-image: radial-gradient(circle at top left, #000 18%, transparent 72%); -webkit-mask-image: radial-gradient(circle at top left, #000 18%, transparent 72%); }
-.bg-halftone--corner-br { bottom: 2rem; right: -2rem; mask-image: radial-gradient(circle at bottom right, #000 18%, transparent 72%); -webkit-mask-image: radial-gradient(circle at bottom right, #000 18%, transparent 72%); }
+.bg-halftone--corner-tl { top: 0; left: -2rem; mask-image: radial-gradient(circle at top left, #000 18%, transparent 72%); -webkit-mask-image: radial-gradient(circle at top left, #000 18%, transparent 72%); }
+.bg-halftone--corner-br { bottom: 0; right: -2rem; mask-image: radial-gradient(circle at bottom right, #000 18%, transparent 72%); -webkit-mask-image: radial-gradient(circle at bottom right, #000 18%, transparent 72%); }
 
 .ink-halftone-bg {
   position: absolute;
@@ -483,29 +323,8 @@ button:focus-visible,
   );
 }
 
-.bg-chapter-ghost {
-  position: absolute;
-  right: 3vw;
-  bottom: 10vh;
-  font-size: clamp(8rem, 24vw, 22rem);
-  font-weight: 800;
-  line-height: 0.8;
-  letter-spacing: -0.07em;
-  color: rgba(244, 239, 230, 0.06);
-  user-select: none;
-}
-
-.bg-chapter-ghost--dark {
-  color: rgba(20, 18, 16, 0.06);
-}
-
-/* Reduced-motion-only torn dividers (hidden in desk camera mode) */
-.rm-rip {
-  display: none;
-}
-
 /* --------------------------------------------------------------------------
-   SHARED CUT-OUT, TAPE, WIGGLE & DRAGGABLE CARDS
+   SHARED CUT-OUT, TAPE, WIGGLE & PEEL CARDS
    -------------------------------------------------------------------------- */
 .cutout {
   position: relative;
@@ -549,19 +368,14 @@ button:focus-visible,
   100% { transform: translate(0, 0) rotate(0deg); }
 }
 
-.draggable {
-  touch-action: none;
-}
-
-.draggable.is-grabbed {
-  z-index: 40 !important;
-  box-shadow: 16px 18px 0 rgba(20, 18, 16, 0.85) !important;
-  transition: none !important;
-}
-
 .peel-card {
+  --base-rot: 0deg;
+  --peel-y: 0px;
+  --peel-rx: 0deg;
+  --peel-ry: 0deg;
+  transform: translateY(var(--peel-y)) rotate(var(--base-rot)) perspective(800px) rotateX(var(--peel-rx)) rotateY(var(--peel-ry));
   transform-style: preserve-3d;
-  transition: box-shadow 0.2s var(--ease-snap);
+  transition: transform 0.22s var(--ease-snap), box-shadow 0.22s var(--ease-snap), opacity 0.52s var(--ease-snap), translate 0.58s var(--ease-snap);
 }
 
 .peel-card:hover {
@@ -569,10 +383,19 @@ button:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   SCENE 00: HERO
+   HERO — PAPER-COLLAGE POSTER
    -------------------------------------------------------------------------- */
 .scene--hero {
+  min-height: 100svh;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
   justify-content: space-between;
+  overflow: hidden;
+}
+
+.scene--hero .scene-layer {
+  inset: 0;
 }
 
 .scene--hero .scene-inner {
@@ -580,6 +403,8 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  padding-top: clamp(0.75rem, 2vh, 1.5rem);
+  padding-bottom: clamp(1rem, 2.6vh, 2rem);
 }
 
 .hero-speedlines {
@@ -611,8 +436,8 @@ button:focus-visible,
 
 .hero-starburst {
   position: absolute;
-  left: clamp(0.5rem, 6vw, 5rem);
-  bottom: clamp(6rem, 16vh, 9.5rem);
+  left: clamp(0.75rem, 6vw, 5rem);
+  bottom: clamp(4.2rem, 11.5vh, 7.2rem);
   font-size: clamp(2.8rem, 6vw, 4.8rem);
   color: var(--red);
   text-shadow: 3px 3px 0 var(--ink);
@@ -621,7 +446,7 @@ button:focus-visible,
 .hero-ticket {
   position: absolute;
   right: clamp(1rem, 7vw, 6rem);
-  bottom: clamp(6.5rem, 16vh, 10rem);
+  bottom: clamp(4.6rem, 12vh, 7.6rem);
   display: flex;
   flex-direction: column;
   gap: 0.1rem;
@@ -665,7 +490,7 @@ button:focus-visible,
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(0.75rem, 2.5vh, 2rem) 0;
+  padding: clamp(1rem, 3vh, 2.5rem) 0;
 }
 
 .role-sticker {
@@ -804,14 +629,13 @@ button:focus-visible,
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
-  margin-bottom: clamp(1.1rem, 2.6vh, 2.1rem);
+  margin-bottom: clamp(1.25rem, 3vw, 2.25rem);
 }
 
 .chapter-tag {
   margin: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
   padding: 0.38rem 0.85rem;
   background: var(--sticker);
   color: var(--ink);
@@ -828,10 +652,6 @@ button:focus-visible,
 .chapter-tag--ink { background: var(--ink); color: var(--sticker); box-shadow: 5px 5px 0 var(--red); }
 .chapter-tag--paper { background: var(--sticker); color: var(--ink); box-shadow: 5px 5px 0 var(--ink); }
 
-.chapter-tag__num {
-  font-family: var(--font-mono);
-}
-
 .chapter-head__scribble {
   font-family: var(--font-hand);
   font-size: clamp(1.25rem, 2.2vw, 1.7rem);
@@ -844,7 +664,7 @@ button:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   SCENE 01: ABOUT
+   ABOUT — MANGA PANEL SPREAD
    -------------------------------------------------------------------------- */
 .manga-spread {
   display: grid;
@@ -859,11 +679,11 @@ button:focus-visible,
 }
 
 .manga-panel--lead {
+  --base-rot: -0.8deg;
   grid-row: span 2;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  transform: rotate(-0.8deg);
+  justify-content: center;
   background: var(--sticker);
   overflow: hidden;
 }
@@ -907,25 +727,18 @@ button:focus-visible,
   inset: 0.04em -0.14em;
   background: var(--red);
   z-index: -1;
-  transform: rotate(-1.5deg) scaleX(var(--hl, 0));
+  transform: rotate(-1.5deg) scaleX(1);
   transform-origin: left center;
+  transition: transform 0.52s 0.14s var(--ease-snap);
 }
 
-.panel-stamp {
-  align-self: flex-end;
-  margin-top: 1.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 0.25rem 0.5rem;
-  border: 2px solid var(--ink);
-  transform: rotate(3deg);
+.has-motion .manga-panel--lead:not(.is-in) .highlighter::before {
+  transform: rotate(-1.5deg) scaleX(0);
 }
 
 .manga-panel--body {
+  --base-rot: 0.9deg;
   background: var(--paper);
-  transform: rotate(0.9deg);
 }
 
 .panel-kicker {
@@ -951,13 +764,13 @@ button:focus-visible,
 }
 
 .sticky-note {
+  --base-rot: -1.6deg;
   position: relative;
   padding: 1.35rem 1.35rem 1.15rem;
   background: var(--sticky);
   border: 3px solid var(--ink);
   box-shadow: 7px 7px 0 var(--red);
   color: var(--ink);
-  transform: rotate(-1.6deg);
 }
 
 .sticky-note__hand {
@@ -998,7 +811,7 @@ button:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   SCENE 02: SKILLS
+   SKILLS — LAYERED CUT-OUT CARDS
    -------------------------------------------------------------------------- */
 .skills-deck {
   display: grid;
@@ -1018,21 +831,14 @@ button:focus-visible,
   box-shadow: 8px 8px 0 var(--ink);
 }
 
-.skill-card:nth-child(1) { transform: rotate(-1deg); }
-.skill-card:nth-child(2) { transform: rotate(0.7deg); background: var(--sticky); }
-.skill-card:nth-child(3) { transform: rotate(-0.6deg); }
+.skill-card:nth-child(1) { --base-rot: -1deg; }
+.skill-card:nth-child(2) { --base-rot: 0.7deg; background: var(--sticky); }
+.skill-card:nth-child(3) { --base-rot: -0.6deg; }
 
 .skill-card__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.skill-card__num {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--red);
+  justify-content: flex-end;
 }
 
 .skill-card__stamp {
@@ -1050,6 +856,7 @@ button:focus-visible,
 .skill-card__doodle {
   width: 2.6rem;
   height: 2.6rem;
+  margin-top: -2.1rem;
 }
 
 .skill-card__title {
@@ -1096,7 +903,7 @@ button:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   SCENE 03: INTERESTS
+   INTERESTS — NEWSPRINT MANGA PANEL STRIP
    -------------------------------------------------------------------------- */
 .interests-strip {
   display: flex;
@@ -1107,31 +914,21 @@ button:focus-visible,
 .interest-panel {
   position: relative;
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 0.85rem clamp(1rem, 2.6vw, 2.25rem);
-  padding: clamp(1rem, 2.4vw, 1.75rem);
+  gap: 0.45rem;
+  padding: clamp(1.15rem, 2.5vw, 1.85rem);
   background: var(--sticker);
   border: 3.5px solid var(--ink);
   box-shadow: 7px 7px 0 var(--ink);
 }
 
-.interest-panel:nth-child(odd) { transform: rotate(-0.7deg); }
-.interest-panel:nth-child(even) { transform: rotate(0.8deg); }
-
-.interest-panel__num {
-  font-size: clamp(2.2rem, 4.8vw, 4.2rem);
-  font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -0.06em;
-  color: var(--red);
-  text-shadow: 3px 3px 0 var(--ink);
-  font-variant-numeric: tabular-nums;
-}
+.interest-panel:nth-child(odd) { --base-rot: -0.7deg; }
+.interest-panel:nth-child(even) { --base-rot: 0.8deg; }
 
 .interest-panel__tag {
   display: inline-block;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.35rem;
   font-family: var(--font-mono);
   font-size: 0.64rem;
   font-weight: 700;
@@ -1152,26 +949,18 @@ button:focus-visible,
 
 .interest-panel__desc {
   margin: 0;
-  max-width: 56ch;
-  font-size: clamp(0.88rem, 1.2vw, 1rem);
+  max-width: 62ch;
+  font-size: clamp(0.9rem, 1.2vw, 1.02rem);
   color: var(--ink-soft);
 }
 
-.interest-panel__kanji {
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
-  font-weight: 800;
-  color: var(--ink);
-  opacity: 0.16;
-  user-select: none;
-}
-
 /* --------------------------------------------------------------------------
-   SCENE 04: PROJECTS (NO drawings, NO screenshots — clean cut-out index cards)
+   PROJECTS (NO drawings, NO screenshots — clean cut-out index cards)
    -------------------------------------------------------------------------- */
 .projects-collage {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1rem, 2.5vw, 2rem);
+  gap: clamp(1.15rem, 2.5vw, 2rem);
 }
 
 .project-card {
@@ -1184,13 +973,12 @@ button:focus-visible,
   border: 3.5px solid var(--ink);
   outline: 4px solid var(--sticker);
   box-shadow: 9px 9px 0 var(--ink);
-  min-height: clamp(13rem, 28vh, 19rem);
-  transition: transform 0.2s var(--ease-snap), box-shadow 0.2s var(--ease-snap);
+  min-height: clamp(12.5rem, 24vh, 17rem);
 }
 
-.project-card:nth-child(1) { transform: rotate(-1.4deg); }
-.project-card:nth-child(2) { transform: rotate(1.1deg); background: var(--sticky); }
-.project-card:nth-child(3) { transform: rotate(-0.9deg); }
+.project-card:nth-child(1) { --base-rot: -1.4deg; }
+.project-card:nth-child(2) { --base-rot: 1.1deg; background: var(--sticky); }
+.project-card:nth-child(3) { --base-rot: -0.9deg; }
 
 .project-card:hover {
   box-shadow: 13px 15px 0 var(--red);
@@ -1200,24 +988,15 @@ button:focus-visible,
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
 
-.project-card__num {
+.project-card__type {
   color: var(--red);
-}
-
-.project-card__big-num {
-  font-size: clamp(2.4rem, 4.5vw, 3.6rem);
-  font-weight: 800;
-  line-height: 0.85;
-  letter-spacing: -0.05em;
-  color: var(--ink);
-  opacity: 0.14;
-  margin-bottom: -0.2rem;
 }
 
 .project-card__title {
@@ -1412,24 +1191,28 @@ button:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   SCENE 05: CONTACT
+   CONTACT — BOLD STAMP RED FINALE
    -------------------------------------------------------------------------- */
+.closing {
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
 .closing-burst {
   position: absolute;
-  right: -6rem;
-  top: -4rem;
+  right: -5rem;
+  top: -3rem;
   width: clamp(16rem, 36vw, 30rem);
   opacity: 0.24;
 }
 
 .closing-card {
+  --base-rot: -0.8deg;
   max-width: 56rem;
   padding: clamp(1.6rem, 4vw, 3.1rem);
   background: var(--sticker);
   color: var(--ink);
   border: 4px solid var(--ink);
   box-shadow: 11px 11px 0 var(--ink);
-  transform: rotate(-0.8deg);
 }
 
 .closing-title {
@@ -1522,7 +1305,7 @@ button:focus-visible,
 }
 
 .footer {
-  margin-top: clamp(1.75rem, 3.5vh, 2.75rem);
+  margin-top: clamp(2rem, 4vw, 3.25rem);
   padding-top: 1rem;
   border-top: 3px dashed rgba(20, 18, 16, 0.45);
   display: flex;
@@ -1548,76 +1331,6 @@ button:focus-visible,
 .footer__top:hover { background: var(--sticky); }
 
 /* --------------------------------------------------------------------------
-   SAFE NON-OVERLAPPING BOTTOM DESK RAIL (tabs + chapter stamp)
-   -------------------------------------------------------------------------- */
-.desk-rail {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--rail-h);
-  z-index: 100;
-  padding: 0 clamp(0.65rem, 2.5vw, 1.5rem);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  background: var(--paper);
-  border-top: 3px solid var(--ink);
-}
-
-.rail-tabs {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.rail-tab {
-  min-width: 2rem;
-  height: 1.9rem;
-  padding: 0 0.48rem;
-  background: var(--sticker);
-  border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--ink);
-  transition: transform 0.14s var(--ease-snap), background-color 0.14s var(--ease-snap), color 0.14s var(--ease-snap);
-}
-
-.rail-tab:hover {
-  transform: translateY(-2px);
-  background: var(--sticky);
-}
-
-.rail-tab.is-active {
-  background: var(--red);
-  color: var(--sticker);
-  transform: translateY(-3px) rotate(-2deg);
-}
-
-.frame-stamp {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  padding: 0.28rem 0.6rem;
-  background: var(--ink);
-  color: var(--sticker);
-  border: 2px solid var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-
-.frame-stamp__pct {
-  color: var(--sticky);
-  font-variant-numeric: tabular-nums;
-}
-
-/* --------------------------------------------------------------------------
    RESPONSIVE — ULTRAWIDE TO 320PX (Portrait & Landscape)
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
@@ -1625,26 +1338,31 @@ button:focus-visible,
   .projects-collage {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
 
-  .scene {
-    overflow-y: auto;
-    justify-content: flex-start;
-  }
+.role-sticker .tape--top {
+  top: -1.04rem;
+  height: 1.2rem;
+}
 
-  .scene--hero {
-    overflow: hidden;
-    justify-content: space-between;
-  }
-
-  .scene-inner {
-    padding-top: 1.5rem;
-    padding-bottom: 1.5rem;
-  }
+.hero-strip .tape--left {
+  top: -0.96rem;
+  height: 1.2rem;
 }
 
 @media (max-width: 780px) {
-  .scrap-layer {
-    display: none;
+  .role-sticker {
+    padding-top: 0.54rem;
+  }
+
+  .role-sticker .tape--top {
+    top: -1.02rem;
+    height: 1.08rem;
+  }
+
+  .hero-strip .tape--left {
+    top: -0.98rem;
+    height: 1.08rem;
   }
 
   .manga-spread {
@@ -1660,14 +1378,6 @@ button:focus-visible,
     grid-template-columns: 1fr;
   }
 
-  .interest-panel {
-    grid-template-columns: auto 1fr;
-  }
-
-  .interest-panel__kanji {
-    display: none;
-  }
-
   .hero-splash {
     width: 13.5rem;
     right: -2.5rem;
@@ -1681,7 +1391,7 @@ button:focus-visible,
   .hero-starburst {
     left: auto;
     right: 1rem;
-    bottom: 6.2rem;
+    bottom: 4.5rem;
     font-size: 2.4rem;
   }
 
@@ -1706,7 +1416,7 @@ button:focus-visible,
     gap: 0.7rem;
   }
 
-  /* Fill mobile hero empty vertical space cleanly with collage accents */
+  /* Fill mobile hero vertical space cleanly with collage accents */
   .hero-mobile-collage {
     display: flex;
     align-items: center;
@@ -1752,17 +1462,17 @@ button:focus-visible,
 
 @media (max-width: 400px), (max-height: 650px) {
   .scene--hero .scene-inner {
-    padding-top: 0.45rem;
-    padding-bottom: 0.35rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
   }
 
   .hero-collage {
-    padding: 0.35rem 0;
+    padding: 0.45rem 0;
   }
 
   .role-sticker {
-    margin-bottom: 0.5rem;
-    padding: 0.28rem 0.7rem;
+    margin-bottom: 0.55rem;
+    padding: 0.42rem 0.72rem 0.3rem;
     font-size: 0.62rem;
   }
 
@@ -1771,8 +1481,8 @@ button:focus-visible,
   }
 
   .hero-strip {
-    margin-top: 0.65rem;
-    padding: 0.68rem 0.85rem;
+    margin-top: 0.72rem;
+    padding: 0.8rem 0.85rem 0.68rem;
     gap: 0.45rem;
   }
 
@@ -1782,7 +1492,7 @@ button:focus-visible,
   }
 
   .hero-mobile-collage {
-    margin-top: 0.55rem;
+    margin-top: 0.65rem;
   }
 
   .mini-note {
@@ -1791,22 +1501,11 @@ button:focus-visible,
   }
 
   .manga-ribbon {
-    padding: 0.38rem 0;
+    padding: 0.4rem 0;
   }
 
   .ribbon-word {
     font-size: 0.88rem;
-  }
-
-  .rail-tab {
-    min-width: 1.7rem;
-    padding: 0 0.32rem;
-    font-size: 0.62rem;
-  }
-
-  .frame-stamp {
-    padding: 0.24rem 0.45rem;
-    font-size: 0.62rem;
   }
 
   .masthead__meta {
@@ -1823,69 +1522,33 @@ button:focus-visible,
 }
 
 /* --------------------------------------------------------------------------
-   REDUCED MOTION: SIMPLE VERTICAL SCROLLABLE PAGE + STILL PREVIEW
+   REDUCED MOTION: STILL VERTICAL PAGE + STILL PREVIEW
    -------------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  html,
+  html {
+    scroll-behavior: auto;
+  }
+
   body {
-    overflow: auto !important;
     cursor: auto !important;
   }
 
   .scene-canvas,
-  .splat-canvas,
   .scribble-canvas,
-  .scrap-layer,
-  .fx-layer,
   .pencil-cursor,
-  .progress-tape,
-  .desk-rail {
+  .progress-tape {
     display: none !important;
-  }
-
-  .desk-viewport,
-  .camera-shake,
-  .desk-world {
-    position: static !important;
-    overflow: visible !important;
-    transform: none !important;
-  }
-
-  .scene {
-    position: relative !important;
-    inset: auto !important;
-    height: auto !important;
-    min-height: 0 !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: none !important;
-    padding: 4.5rem 0 !important;
   }
 
   .scene-layer {
     transform: none !important;
   }
 
-  .scene-inner {
-    transform: none !important;
+  .reveal {
+    opacity: 1 !important;
+    translate: 0 0 !important;
+    transition: none !important;
   }
-
-  .rm-rip {
-    display: block;
-    width: 100%;
-    height: 44px;
-    line-height: 0;
-  }
-
-  .rm-rip svg {
-    width: 100%;
-    height: 100%;
-    display: block;
-  }
-
-  .rm-rip--ink { background: var(--paper); }
-  .rm-rip--paper { background: var(--ink); }
-  .rm-rip--red { background: var(--paper); }
 
   .wiggle {
     animation: none !important;

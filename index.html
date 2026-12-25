@@ -17,107 +17,18 @@
   />
 
   <link rel="stylesheet" href="vendor/fonts.css" />
-  <link rel="stylesheet" href="styles.css?v=ce4" />
+  <link rel="stylesheet" href="styles.css?v=ce5" />
 </head>
-<body class="is-entering">
+<body>
   <!-- GLOBAL TACTILE PAPER GRAIN & CRUMPLED FOLDS -->
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="paper-creases" aria-hidden="true"></div>
 
-  <!-- THREE.JS 3D MEANINGFUL PAPER PIECES (with Canvas 2D fallback) -->
+  <!-- THREE.JS 3D PAPER PIECES (gentle depth, with Canvas 2D fallback) -->
   <canvas class="scene-canvas" id="scene-canvas" aria-hidden="true"></canvas>
 
-  <!-- INTERACTIVE CLICK INK-SPLAT & FADING PENCIL SCRIBBLE LAYERS -->
-  <canvas class="splat-canvas" id="splat-canvas" aria-hidden="true"></canvas>
+  <!-- FADING PENCIL SCRIBBLE LAYER (desktop fine pointer only) -->
   <canvas class="scribble-canvas" id="scribble-canvas" aria-hidden="true"></canvas>
-
-  <!-- PUSHABLE FOREGROUND TORN PAPER SCRAPS -->
-  <div class="scrap-layer" id="scrap-layer" aria-hidden="true"></div>
-
-  <!-- UNIQUE AE SCENE TRANSITION OVERLAYS (driven forwards & backwards by camera progress) -->
-  <div class="fx-layer" id="fx-layer" aria-hidden="true">
-    <!-- 0 -> 1: PAPER RIP (left & right ragged halves with visible white fibers & shadows) -->
-    <div class="fx-rip" id="fx-rip">
-      <div class="fx-rip__half fx-rip__half--left" id="fx-rip-left">
-        <svg viewBox="0 0 120 1000" preserveAspectRatio="none" class="fx-rip__edge fx-rip__edge--right">
-          <path d="M0,0 L48,0 L62,38 L40,74 L74,116 L52,158 L84,202 L46,248 L78,292 L54,344 L86,390 L44,442 L76,492 L50,544 L82,598 L42,648 L74,704 L52,756 L88,808 L46,858 L72,912 L48,962 L64,1000 L0,1000 Z" fill="rgba(20,18,16,0.34)" transform="translate(8,4)" />
-          <path d="M0,0 L44,0 L58,38 L36,74 L70,116 L48,158 L80,202 L42,248 L74,292 L50,344 L82,390 L40,442 L72,492 L46,544 L78,598 L38,648 L70,704 L48,756 L84,808 L42,858 L68,912 L44,962 L60,1000 L0,1000 Z" fill="#FFFCF6" />
-          <path d="M0,0 L34,0 L47,40 L26,76 L58,118 L37,160 L66,204 L32,250 L62,294 L39,346 L68,392 L30,444 L59,494 L36,546 L65,600 L28,650 L58,706 L37,758 L70,810 L32,860 L56,914 L34,964 L48,1000 L0,1000 Z" fill="#F4EFE6" />
-        </svg>
-      </div>
-      <div class="fx-rip__half fx-rip__half--right" id="fx-rip-right">
-        <svg viewBox="0 0 120 1000" preserveAspectRatio="none" class="fx-rip__edge fx-rip__edge--left">
-          <path d="M120,0 L58,0 L42,40 L68,78 L34,122 L62,166 L32,214 L64,260 L36,308 L66,356 L30,408 L62,456 L38,508 L68,558 L32,612 L64,664 L36,718 L66,768 L28,822 L62,874 L38,926 L60,972 L46,1000 L120,1000 Z" fill="rgba(20,18,16,0.34)" transform="translate(-8,4)" />
-          <path d="M120,0 L62,0 L46,40 L72,78 L38,122 L66,166 L36,214 L68,260 L40,308 L70,356 L34,408 L66,456 L42,508 L72,558 L36,612 L68,664 L40,718 L70,768 L32,822 L66,874 L42,926 L64,972 L50,1000 L120,1000 Z" fill="#FFFCF6" />
-          <path d="M120,0 L74,0 L58,42 L84,80 L50,124 L76,168 L48,216 L78,262 L52,310 L82,358 L46,410 L78,458 L54,510 L82,560 L48,614 L78,666 L52,720 L82,770 L44,824 L78,876 L54,928 L76,974 L62,1000 L120,1000 Z" fill="#F4EFE6" />
-        </svg>
-      </div>
-    </div>
-
-    <!-- 1 -> 2: PAGE FLIP (3D rotating comic page sheet) -->
-    <div class="fx-flip" id="fx-flip">
-      <div class="fx-flip__sheet" id="fx-flip-sheet">
-        <div class="fx-flip__face fx-flip__face--front">
-          <span>PAGE 01 → 02</span>
-        </div>
-        <div class="fx-flip__face fx-flip__face--back">
-          <span>SKILLS // CH.02</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2 -> 3: WHIP PAN (speed lines + horizontal smear bands) -->
-    <div class="fx-whip" id="fx-whip">
-      <div class="fx-whip__band fx-whip__band--1"></div>
-      <div class="fx-whip__band fx-whip__band--2"></div>
-      <div class="fx-whip__band fx-whip__band--3"></div>
-      <div class="fx-whip__band fx-whip__band--4"></div>
-    </div>
-
-    <!-- 3 -> 4: ZOOM THROUGH A TORN HOLE (expanding ragged paper aperture) -->
-    <div class="fx-hole" id="fx-hole">
-      <svg class="fx-hole__svg" id="fx-hole-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
-        <defs>
-          <mask id="torn-aperture">
-            <rect width="1000" height="1000" fill="#fff" />
-            <path d="M500,320 L548,342 L592,318 L628,368 L674,362 L688,418 L734,446 L706,498 L738,554 L692,588 L698,644 L638,656 L612,704 L556,684 L504,724 L456,682 L398,708 L374,654 L318,642 L322,584 L268,546 L302,494 L276,438 L328,414 L334,358 L388,364 L424,316 L468,344 Z" fill="#000" />
-          </mask>
-        </defs>
-        <rect width="1000" height="1000" fill="#EAE0CF" mask="url(#torn-aperture)" />
-        <path d="M500,320 L548,342 L592,318 L628,368 L674,362 L688,418 L734,446 L706,498 L738,554 L692,588 L698,644 L638,656 L612,704 L556,684 L504,724 L456,682 L398,708 L374,654 L318,642 L322,584 L268,546 L302,494 L276,438 L328,414 L334,358 L388,364 L424,316 L468,344 Z" fill="none" stroke="#FFFCF6" stroke-width="26" stroke-linejoin="round" />
-        <path d="M500,320 L548,342 L592,318 L628,368 L674,362 L688,418 L734,446 L706,498 L738,554 L692,588 L698,644 L638,656 L612,704 L556,684 L504,724 L456,682 L398,708 L374,654 L318,642 L322,584 L268,546 L302,494 L276,438 L328,414 L334,358 L388,364 L424,316 L468,344 Z" fill="none" stroke="#141210" stroke-width="8" stroke-linejoin="round" />
-      </svg>
-    </div>
-
-    <!-- 4 -> 5: INK SPLASH WIPE (organic sumi & stamp-red splash) -->
-    <div class="fx-splat" id="fx-splat">
-      <svg class="fx-splat__svg" id="fx-splat-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice">
-        <path d="M500,150 C542,72 628,118 616,216 C698,162 778,242 712,332 C812,324 852,438 756,496 C862,554 812,672 706,658 C754,754 648,832 568,754 C544,864 422,872 406,758 C312,824 222,742 284,648 C174,660 132,542 232,482 C136,422 182,306 286,326 C236,226 322,148 408,214 C402,114 472,78 500,150 Z" fill="#141210" />
-        <path d="M500,210 C536,150 600,186 592,262 C658,220 718,282 668,354 C746,350 778,438 704,486 C784,532 746,626 662,616 C700,692 618,752 554,690 C534,778 440,784 426,692 C352,746 282,680 330,606 C244,616 212,524 290,476 C214,428 250,336 332,350 C292,272 360,210 426,262 C422,182 478,154 500,210 Z" fill="#D62828" />
-      </svg>
-    </div>
-
-    <!-- SHORT AE IMPACT FLASH (disabled under reduced motion) -->
-    <div class="impact-flash" id="impact-flash">
-      <svg class="impact-lines" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-        <g stroke="#141210" stroke-width="5" stroke-linecap="square">
-          <line x1="600" y1="350" x2="0" y2="0" />
-          <line x1="600" y1="350" x2="210" y2="-40" />
-          <line x1="600" y1="350" x2="460" y2="-60" />
-          <line x1="600" y1="350" x2="780" y2="-60" />
-          <line x1="600" y1="350" x2="1080" y2="-40" />
-          <line x1="600" y1="350" x2="1240" y2="110" />
-          <line x1="600" y1="350" x2="1260" y2="410" />
-          <line x1="600" y1="350" x2="1180" y2="730" />
-          <line x1="600" y1="350" x2="860" y2="760" />
-          <line x1="600" y1="350" x2="540" y2="770" />
-          <line x1="600" y1="350" x2="200" y2="760" />
-          <line x1="600" y1="350" x2="-40" y2="590" />
-          <line x1="600" y1="350" x2="-60" y2="270" />
-        </g>
-      </svg>
-    </div>
-  </div>
 
   <!-- SMALL SVG PENCIL CURSOR (desktop fine pointer only) -->
   <div class="pencil-cursor" id="pencil-cursor" aria-hidden="true">
@@ -160,295 +71,269 @@
     <div class="progress-tape__fill" id="progress-fill"></div>
   </div>
 
-  <!-- GIANT PAPER DESK VIEWPORT -->
-  <div class="desk-viewport" id="desk-viewport">
-    <div class="camera-shake" id="camera-shake">
-      <main class="desk-world" id="desk-world">
+  <!-- NORMAL STRAIGHT VERTICAL PAGE -->
+  <main class="page" id="top">
+    <!-- ============================================================
+         HERO — PAPER-COLLAGE POSTER
+         ============================================================ -->
+    <section class="scene scene--paper scene--hero" id="hero" aria-label="Introduction">
+      <div class="scene-layer scene-layer--bg" data-depth="0.12" aria-hidden="true">
+        <div class="bg-halftone bg-halftone--corner-tr"></div>
+        <div class="bg-halftone bg-halftone--corner-bl"></div>
+        <div class="hero-strip-bg"></div>
+        <svg class="hero-speedlines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+          <g stroke="rgba(20,18,16,0.08)" stroke-width="2.5">
+            <line x1="720" y1="450" x2="0" y2="90" />
+            <line x1="720" y1="450" x2="220" y2="0" />
+            <line x1="720" y1="450" x2="1120" y2="0" />
+            <line x1="720" y1="450" x2="1440" y2="160" />
+            <line x1="720" y1="450" x2="1440" y2="740" />
+            <line x1="720" y1="450" x2="1080" y2="900" />
+            <line x1="720" y1="450" x2="280" y2="900" />
+            <line x1="720" y1="450" x2="0" y2="760" />
+          </g>
+        </svg>
+      </div>
 
-        <!-- ============================================================
-             SCENE 00: HERO — RICH PAPER-COLLAGE ANIME POSTER
-             ============================================================ -->
-        <section class="scene scene--paper scene--hero" id="hero" data-scene="0" data-chapter="CH.00" aria-label="Introduction">
-          <div class="scene-layer scene-layer--bg" data-depth="0.12" aria-hidden="true">
-            <div class="bg-halftone bg-halftone--corner-tr"></div>
-            <div class="bg-halftone bg-halftone--corner-bl"></div>
-            <div class="hero-strip-bg"></div>
-            <svg class="hero-speedlines" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
-              <g stroke="rgba(20,18,16,0.08)" stroke-width="2.5">
-                <line x1="720" y1="450" x2="0" y2="90" />
-                <line x1="720" y1="450" x2="220" y2="0" />
-                <line x1="720" y1="450" x2="1120" y2="0" />
-                <line x1="720" y1="450" x2="1440" y2="160" />
-                <line x1="720" y1="450" x2="1440" y2="740" />
-                <line x1="720" y1="450" x2="1080" y2="900" />
-                <line x1="720" y1="450" x2="280" y2="900" />
-                <line x1="720" y1="450" x2="0" y2="760" />
-              </g>
-            </svg>
-          </div>
+      <div class="scene-layer scene-layer--decor" data-depth="0.28" aria-hidden="true">
+        <svg class="hero-splash wiggle" viewBox="0 0 420 260">
+          <path d="M98 118 C64 82, 42 54, 18 68 C48 92, 62 120, 38 148 C76 140, 102 152, 86 196 C126 174, 168 188, 198 228 C212 184, 250 176, 306 206 C284 166, 314 148, 368 158 C332 132, 344 108, 396 84 C342 88, 316 68, 326 24 C284 62, 240 58, 212 16 C194 60, 154 68, 114 36 C122 72, 118 98, 98 118 Z" fill="#D62828" />
+          <circle cx="48" cy="212" r="10" fill="#141210" />
+          <circle cx="378" cy="36" r="12" fill="#141210" />
+          <circle cx="348" cy="222" r="7" fill="#D62828" />
+        </svg>
+        <div class="hero-starburst wiggle">★</div>
+        <div class="hero-ticket" aria-hidden="true">
+          <span>INDIA</span>
+          <span>2026</span>
+        </div>
+      </div>
 
-          <div class="scene-layer scene-layer--decor" data-depth="0.3" aria-hidden="true">
-            <svg class="hero-splash wiggle" viewBox="0 0 420 260">
-              <path d="M98 118 C64 82, 42 54, 18 68 C48 92, 62 120, 38 148 C76 140, 102 152, 86 196 C126 174, 168 188, 198 228 C212 184, 250 176, 306 206 C284 166, 314 148, 368 158 C332 132, 344 108, 396 84 C342 88, 316 68, 326 24 C284 62, 240 58, 212 16 C194 60, 154 68, 114 36 C122 72, 118 98, 98 118 Z" fill="#D62828" />
-              <circle cx="48" cy="212" r="10" fill="#141210" />
-              <circle cx="378" cy="36" r="12" fill="#141210" />
-              <circle cx="348" cy="222" r="7" fill="#D62828" />
-            </svg>
-            <div class="hero-starburst wiggle">★</div>
-            <div class="hero-ticket" aria-hidden="true">
-              <span>ISSUE 01</span>
-              <span>INDIA // 2026</span>
-            </div>
-          </div>
-
-          <div class="scene-inner container" data-depth="0.62">
-            <div class="masthead">
-              <span class="masthead__stamp" id="masthead-name">PRANJAL BUDANIYA</span>
-              <span class="masthead__meta" id="masthead-meta">VOL.01 — INDIA — 2026</span>
-            </div>
-
-            <div class="hero-collage">
-              <div class="role-sticker cutout anim-part" id="hero-role-wrap">
-                <span class="tape tape--top"></span>
-                <span id="hero-role">Android Apps &amp; UI</span>
-              </div>
-
-              <h1 class="hero-title" id="hero-title">
-                <span class="cutout-line cutout-line--ink anim-part" id="hero-first">PRANJAL</span>
-                <span class="cutout-line cutout-line--paper anim-part" id="hero-last">BUDANIYA</span>
-              </h1>
-
-              <svg class="hero-arrow wiggle anim-part" viewBox="0 0 110 72" fill="none" aria-hidden="true">
-                <path d="M8 10 C34 12, 58 24, 92 54" stroke="#141210" stroke-width="4.5" stroke-linecap="round" />
-                <path d="M74 56 L96 57 L89 35" stroke="#141210" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-
-              <div class="hero-strip cutout anim-part">
-                <span class="tape tape--left"></span>
-                <p class="hero-tagline" id="hero-tagline">
-                  Building native Android apps with a soft spot for clean, uncluttered UI.
-                </p>
-                <span class="scroll-badge">WHEEL / DRAG →</span>
-              </div>
-
-              <!-- Mobile-filling collage note (visible cleanly on compact phones) -->
-              <div class="hero-mobile-collage" aria-hidden="true">
-                <span class="mini-note">keep it clean!</span>
-                <span class="mini-stamp">PB // 2026</span>
-                <span class="mini-dots"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="manga-ribbon" aria-hidden="true">
-            <div class="manga-ribbon__track" id="ribbon-track"></div>
-          </div>
-        </section>
-
-        <!-- REDUCED-MOTION ONLY TORN PAPER DIVIDER (fiber rim + shadow) -->
-        <div class="rm-rip rm-rip--ink" aria-hidden="true">
-          <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-            <path d="M0,26 L44,12 L92,32 L148,18 L206,36 L262,14 L322,38 L388,16 L452,36 L516,12 L582,40 L648,16 L712,34 L778,8 L842,38 L908,18 L972,38 L1036,14 L1102,32 L1166,10 L1232,38 L1296,18 L1360,34 L1440,20 L1440,60 L0,60 Z" fill="rgba(20,18,16,0.3)" transform="translate(0,-4)" />
-            <path d="M0,28 L44,14 L92,34 L148,20 L206,38 L262,16 L322,40 L388,18 L452,38 L516,14 L582,42 L648,18 L712,36 L778,10 L842,40 L908,20 L972,40 L1036,16 L1102,34 L1166,12 L1232,40 L1296,20 L1360,36 L1440,22 L1440,60 L0,60 Z" fill="#FFFCF6" />
-            <path d="M0,36 L44,22 L92,42 L148,28 L206,46 L262,24 L322,48 L388,26 L452,46 L516,22 L582,50 L648,26 L712,44 L778,18 L842,48 L908,28 L972,48 L1036,24 L1102,42 L1166,20 L1232,48 L1296,28 L1360,44 L1440,30 L1440,60 L0,60 Z" fill="#141210" />
-          </svg>
+      <div class="scene-inner container">
+        <div class="masthead">
+          <span class="masthead__stamp" id="masthead-name">PRANJAL BUDANIYA</span>
+          <span class="masthead__meta" id="masthead-meta">INDIA — 2026</span>
         </div>
 
-        <!-- ============================================================
-             SCENE 01: ABOUT — MANGA PANEL SPREAD (Matte Sumi Ink)
-             ============================================================ -->
-        <section class="scene scene--ink" id="about" data-scene="1" data-chapter="CH.01" aria-labelledby="heading-about">
-          <div class="scene-layer scene-layer--bg" data-depth="0.14" aria-hidden="true">
-            <div class="ink-halftone-bg"></div>
-            <span class="bg-chapter-ghost">01</span>
+        <div class="hero-collage">
+          <div class="role-sticker cutout" id="hero-role-wrap">
+            <span class="tape tape--top"></span>
+            <span id="hero-role">Android Apps &amp; UI</span>
           </div>
 
-          <div class="scene-inner container" data-depth="0.6">
-            <div class="chapter-head anim-part">
-              <h2 class="chapter-tag" id="heading-about">
-                <span class="chapter-tag__num">01</span>
-                <span>ABOUT</span>
-              </h2>
-              <span class="chapter-head__scribble wiggle" aria-hidden="true">character sheet // 01</span>
-            </div>
+          <h1 class="hero-title" id="hero-title">
+            <span class="cutout-line cutout-line--ink" id="hero-first">PRANJAL</span>
+            <span class="cutout-line cutout-line--paper" id="hero-last">BUDANIYA</span>
+          </h1>
 
-            <div class="manga-spread">
-              <article class="manga-panel manga-panel--lead cutout peel-card draggable anim-part" data-peel="4">
-                <span class="tape tape--corner-tl"></span>
-                <div class="panel-halftone" aria-hidden="true"></div>
-                <p class="manifesto" id="about-statement"></p>
-                <span class="panel-stamp">PAGE 01</span>
-              </article>
-
-              <article class="manga-panel manga-panel--body cutout peel-card draggable anim-part" data-peel="3">
-                <span class="tape tape--top-right"></span>
-                <p class="panel-kicker">NOTES ON CRAFT</p>
-                <p class="about-prose" id="about-body"></p>
-                <svg class="inline-squiggle wiggle" viewBox="0 0 180 20" fill="none" aria-hidden="true">
-                  <path d="M2 12 Q 20 2, 38 12 T 74 12 T 110 12 T 146 12 T 178 10" stroke="#D62828" stroke-width="3.5" stroke-linecap="round" />
-                </svg>
-              </article>
-
-              <aside class="sticky-note peel-card draggable anim-part" data-peel="6">
-                <span class="tape tape--top"></span>
-                <p class="sticky-note__hand wiggle" id="about-sticky">keep it sharp, fast &amp; ad-free!</p>
-                <dl class="stamp-list" id="about-details"></dl>
-              </aside>
-            </div>
-          </div>
-        </section>
-
-        <div class="rm-rip rm-rip--paper" aria-hidden="true">
-          <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-            <path d="M0,22 L56,38 L116,16 L178,36 L242,12 L304,40 L368,18 L432,36 L496,12 L560,40 L624,18 L688,36 L752,14 L816,40 L880,18 L944,36 L1008,12 L1072,38 L1136,18 L1200,36 L1264,12 L1328,40 L1392,18 L1440,28 L1440,60 L0,60 Z" fill="rgba(255,252,246,0.9)" transform="translate(0,-6)" />
-            <path d="M0,28 L56,44 L116,22 L178,42 L242,18 L304,46 L368,24 L432,42 L496,18 L560,46 L624,24 L688,42 L752,20 L816,46 L880,24 L944,42 L1008,18 L1072,44 L1136,24 L1200,42 L1264,18 L1328,46 L1392,24 L1440,34 L1440,60 L0,60 Z" fill="#F4EFE6" />
+          <svg class="hero-arrow wiggle" viewBox="0 0 110 72" fill="none" aria-hidden="true">
+            <path d="M8 10 C34 12, 58 24, 92 54" stroke="#141210" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M74 56 L96 57 L89 35" stroke="#141210" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
+
+          <div class="hero-strip cutout">
+            <span class="tape tape--left"></span>
+            <p class="hero-tagline" id="hero-tagline">
+              Building native Android apps with a soft spot for clean, uncluttered UI.
+            </p>
+            <span class="scroll-badge">SCROLL ↓</span>
+          </div>
+
+          <div class="hero-mobile-collage" aria-hidden="true">
+            <span class="mini-note">keep it clean!</span>
+            <span class="mini-stamp">PB // 2026</span>
+            <span class="mini-dots"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="manga-ribbon" aria-hidden="true">
+        <div class="manga-ribbon__track" id="ribbon-track"></div>
+      </div>
+    </section>
+
+    <!-- TORN-PAPER DIVIDER: PAPER -> INK (visible white fibers + cast shadow) -->
+    <div class="torn-divider torn-divider--ink" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,26 L44,12 L92,32 L148,18 L206,36 L262,14 L322,38 L388,16 L452,36 L516,12 L582,40 L648,16 L712,34 L778,8 L842,38 L908,18 L972,38 L1036,14 L1102,32 L1166,10 L1232,38 L1296,18 L1360,34 L1440,20 L1440,60 L0,60 Z" fill="rgba(20,18,16,0.32)" transform="translate(0,-4)" />
+        <path d="M0,28 L44,14 L92,34 L148,20 L206,38 L262,16 L322,40 L388,18 L452,38 L516,14 L582,42 L648,18 L712,36 L778,10 L842,40 L908,20 L972,40 L1036,16 L1102,34 L1166,12 L1232,40 L1296,20 L1360,36 L1440,22 L1440,60 L0,60 Z" fill="#FFFCF6" />
+        <path d="M0,36 L44,22 L92,42 L148,28 L206,46 L262,24 L322,48 L388,26 L452,46 L516,22 L582,50 L648,26 L712,44 L778,18 L842,48 L908,28 L972,48 L1036,24 L1102,42 L1166,20 L1232,48 L1296,28 L1360,44 L1440,30 L1440,60 L0,60 Z" fill="#141210" />
+      </svg>
+    </div>
+
+    <!-- ============================================================
+         ABOUT — MANGA PANEL SPREAD (Matte Sumi Ink)
+         ============================================================ -->
+    <section class="scene scene--ink" id="about" aria-labelledby="heading-about">
+      <div class="scene-layer scene-layer--bg" data-depth="0.14" aria-hidden="true">
+        <div class="ink-halftone-bg"></div>
+      </div>
+
+      <div class="scene-inner container">
+        <div class="chapter-head reveal">
+          <h2 class="chapter-tag" id="heading-about">ABOUT</h2>
+          <span class="chapter-head__scribble wiggle" aria-hidden="true">character sheet</span>
         </div>
 
-        <!-- ============================================================
-             SCENE 02: SKILLS — LAYERED 3D DRAGGABLE CUT-OUT CARDS
-             ============================================================ -->
-        <section class="scene scene--paper" id="skills" data-scene="2" data-chapter="CH.02" aria-labelledby="heading-skills">
-          <div class="scene-layer scene-layer--bg" data-depth="0.16" aria-hidden="true">
-            <div class="bg-halftone bg-halftone--corner-tl"></div>
-            <span class="bg-chapter-ghost bg-chapter-ghost--dark">02</span>
-          </div>
+        <div class="manga-spread">
+          <article class="manga-panel manga-panel--lead cutout peel-card reveal" data-peel="4">
+            <span class="tape tape--corner-tl"></span>
+            <div class="panel-halftone" aria-hidden="true"></div>
+            <p class="manifesto" id="about-statement"></p>
+          </article>
 
-          <div class="scene-inner container" data-depth="0.58">
-            <div class="chapter-head chapter-head--dark anim-part">
-              <h2 class="chapter-tag chapter-tag--red" id="heading-skills">
-                <span class="chapter-tag__num">02</span>
-                <span>SKILLS</span>
-              </h2>
-              <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" aria-hidden="true">drag, peel &amp; stack ↗</span>
-            </div>
-
-            <div class="skills-deck" id="skills-deck"></div>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             SCENE 03: INTERESTS — NEWSPRINT MANGA PANEL STRIP
-             ============================================================ -->
-        <section class="scene scene--newsprint" id="interests" data-scene="3" data-chapter="CH.03" aria-labelledby="heading-interests">
-          <div class="scene-layer scene-layer--bg" data-depth="0.15" aria-hidden="true">
-            <div class="bg-diagonal-stripe"></div>
-            <span class="bg-chapter-ghost bg-chapter-ghost--dark">03</span>
-          </div>
-
-          <div class="scene-inner container" data-depth="0.62">
-            <div class="chapter-head chapter-head--dark anim-part">
-              <h2 class="chapter-tag chapter-tag--ink" id="heading-interests">
-                <span class="chapter-tag__num">03</span>
-                <span>INTERESTS</span>
-              </h2>
-              <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" aria-hidden="true">what keeps me building</span>
-            </div>
-
-            <div class="interests-strip" id="interests-strip"></div>
-          </div>
-        </section>
-
-        <!-- ============================================================
-             SCENE 04: PROJECTS — CLEAN CUT-OUT CARDS + LIVE GITHUB NOTE
-             ============================================================ -->
-        <section class="scene scene--paper" id="projects" data-scene="4" data-chapter="CH.04" aria-labelledby="heading-projects">
-          <div class="scene-layer scene-layer--bg" data-depth="0.15" aria-hidden="true">
-            <div class="bg-halftone bg-halftone--corner-br"></div>
-            <span class="bg-chapter-ghost bg-chapter-ghost--dark">04</span>
-          </div>
-
-          <div class="scene-inner container" data-depth="0.6">
-            <div class="chapter-head chapter-head--dark anim-part">
-              <h2 class="chapter-tag chapter-tag--red" id="heading-projects">
-                <span class="chapter-tag__num">04</span>
-                <span>PROJECTS</span>
-              </h2>
-              <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" id="projects-hint" aria-hidden="true">hover a card for live github note ★</span>
-            </div>
-
-            <div class="projects-collage" id="projects-collage"></div>
-          </div>
-        </section>
-
-        <div class="rm-rip rm-rip--red" aria-hidden="true">
-          <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
-            <path d="M0,26 L62,12 L120,38 L184,16 L248,38 L314,12 L378,40 L442,16 L508,36 L574,12 L638,40 L702,16 L768,34 L832,10 L896,38 L960,18 L1024,38 L1088,12 L1152,38 L1218,16 L1282,34 L1346,14 L1440,24 L1440,60 L0,60 Z" fill="rgba(20,18,16,0.28)" transform="translate(0,-4)" />
-            <path d="M0,28 L62,14 L120,40 L184,18 L248,40 L314,14 L378,42 L442,18 L508,38 L574,14 L638,42 L702,18 L768,36 L832,12 L896,40 L960,20 L1024,40 L1088,14 L1152,40 L1218,18 L1282,36 L1346,16 L1440,26 L1440,60 L0,60 Z" fill="#FFFCF6" />
-            <path d="M0,36 L62,22 L120,48 L184,26 L248,48 L314,22 L378,50 L442,26 L508,46 L574,22 L638,50 L702,26 L768,44 L832,20 L896,48 L960,28 L1024,48 L1088,22 L1152,48 L1218,26 L1282,44 L1346,24 L1440,34 L1440,60 L0,60 Z" fill="#D62828" />
-          </svg>
-        </div>
-
-        <!-- ============================================================
-             SCENE 05: CONTACT — BOLD STAMP RED FINALE
-             ============================================================ -->
-        <section class="scene scene--red closing" id="contact" data-scene="5" data-chapter="CH.05" aria-labelledby="heading-contact">
-          <div class="scene-layer scene-layer--decor" data-depth="0.22" aria-hidden="true">
-            <svg class="closing-burst wiggle" viewBox="0 0 500 500">
-              <path d="M250 18 L286 130 L402 82 L344 190 L468 232 L352 284 L414 394 L296 348 L250 470 L204 348 L86 394 L148 284 L32 232 L156 190 L98 82 L214 130 Z" fill="none" stroke="#141210" stroke-width="6" />
+          <article class="manga-panel manga-panel--body cutout peel-card reveal" data-peel="3">
+            <span class="tape tape--top-right"></span>
+            <p class="panel-kicker">NOTES ON CRAFT</p>
+            <p class="about-prose" id="about-body"></p>
+            <svg class="inline-squiggle wiggle" viewBox="0 0 180 20" fill="none" aria-hidden="true">
+              <path d="M2 12 Q 20 2, 38 12 T 74 12 T 110 12 T 146 12 T 178 10" stroke="#D62828" stroke-width="3.5" stroke-linecap="round" />
             </svg>
+          </article>
+
+          <aside class="sticky-note peel-card reveal" data-peel="5">
+            <span class="tape tape--top"></span>
+            <p class="sticky-note__hand wiggle" id="about-sticky">keep it sharp, fast &amp; ad-free!</p>
+            <dl class="stamp-list" id="about-details"></dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- TORN-PAPER DIVIDER: INK -> PAPER (visible white fibers) -->
+    <div class="torn-divider torn-divider--paper" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,20 L56,38 L116,14 L178,36 L242,10 L304,40 L368,16 L432,36 L496,10 L560,40 L624,16 L688,36 L752,12 L816,40 L880,16 L944,36 L1008,10 L1072,38 L1136,16 L1200,36 L1264,10 L1328,40 L1392,16 L1440,26 L1440,60 L0,60 Z" fill="#FFFCF6" />
+        <path d="M0,29 L56,47 L116,23 L178,45 L242,19 L304,49 L368,25 L432,45 L496,19 L560,49 L624,25 L688,45 L752,21 L816,49 L880,25 L944,45 L1008,19 L1072,47 L1136,25 L1200,45 L1264,19 L1328,49 L1392,25 L1440,35 L1440,60 L0,60 Z" fill="#F4EFE6" />
+      </svg>
+    </div>
+
+    <!-- ============================================================
+         SKILLS — LAYERED CUT-OUT CARDS
+         ============================================================ -->
+    <section class="scene scene--paper" id="skills" aria-labelledby="heading-skills">
+      <div class="scene-layer scene-layer--bg" data-depth="0.16" aria-hidden="true">
+        <div class="bg-halftone bg-halftone--corner-tl"></div>
+      </div>
+
+      <div class="scene-inner container">
+        <div class="chapter-head chapter-head--dark reveal">
+          <h2 class="chapter-tag chapter-tag--red" id="heading-skills">SKILLS</h2>
+          <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" aria-hidden="true">hover to peel &amp; lift ↗</span>
+        </div>
+
+        <div class="skills-deck" id="skills-deck"></div>
+      </div>
+    </section>
+
+    <!-- TORN-PAPER DIVIDER: PAPER -> NEWSPRINT -->
+    <div class="torn-divider torn-divider--newsprint" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,28 L52,12 L108,34 L168,14 L232,36 L296,12 L364,38 L428,16 L496,34 L562,10 L628,38 L694,16 L760,34 L828,12 L894,38 L958,14 L1026,36 L1094,12 L1162,38 L1228,16 L1296,34 L1364,12 L1440,24 L1440,60 L0,60 Z" fill="rgba(20,18,16,0.22)" transform="translate(0,-3)" />
+        <path d="M0,30 L52,14 L108,36 L168,16 L232,38 L296,14 L364,40 L428,18 L496,36 L562,12 L628,40 L694,18 L760,36 L828,14 L894,40 L958,16 L1026,38 L1094,14 L1162,40 L1228,18 L1296,36 L1364,14 L1440,26 L1440,60 L0,60 Z" fill="#FFFCF6" />
+        <path d="M0,38 L52,22 L108,44 L168,24 L232,46 L296,22 L364,48 L428,26 L496,44 L562,20 L628,48 L694,26 L760,44 L828,22 L894,48 L958,24 L1026,46 L1094,22 L1162,48 L1228,26 L1296,44 L1364,22 L1440,34 L1440,60 L0,60 Z" fill="#EAE0CF" />
+      </svg>
+    </div>
+
+    <!-- ============================================================
+         INTERESTS — NEWSPRINT MANGA PANEL STRIP
+         ============================================================ -->
+    <section class="scene scene--newsprint" id="interests" aria-labelledby="heading-interests">
+      <div class="scene-layer scene-layer--bg" data-depth="0.14" aria-hidden="true">
+        <div class="bg-diagonal-stripe"></div>
+      </div>
+
+      <div class="scene-inner container">
+        <div class="chapter-head chapter-head--dark reveal">
+          <h2 class="chapter-tag chapter-tag--ink" id="heading-interests">INTERESTS</h2>
+          <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" aria-hidden="true">what keeps me building</span>
+        </div>
+
+        <div class="interests-strip" id="interests-strip"></div>
+      </div>
+    </section>
+
+    <!-- TORN-PAPER DIVIDER: NEWSPRINT -> PAPER -->
+    <div class="torn-divider torn-divider--from-newsprint" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,24 L58,40 L118,16 L182,36 L246,12 L310,40 L376,18 L440,38 L506,12 L572,40 L638,16 L704,36 L770,12 L836,40 L902,16 L968,38 L1034,12 L1100,40 L1166,18 L1232,36 L1298,12 L1364,40 L1440,22 L1440,60 L0,60 Z" fill="rgba(20,18,16,0.18)" transform="translate(0,-3)" />
+        <path d="M0,26 L58,42 L118,18 L182,38 L246,14 L310,42 L376,20 L440,40 L506,14 L572,42 L638,18 L704,38 L770,14 L836,42 L902,18 L968,40 L1034,14 L1100,42 L1166,20 L1232,38 L1298,14 L1364,42 L1440,24 L1440,60 L0,60 Z" fill="#FFFCF6" />
+        <path d="M0,34 L58,50 L118,26 L182,46 L246,22 L310,50 L376,28 L440,48 L506,22 L572,50 L638,26 L704,46 L770,22 L836,50 L902,26 L968,48 L1034,22 L1100,50 L1166,28 L1232,46 L1298,22 L1364,50 L1440,32 L1440,60 L0,60 Z" fill="#F4EFE6" />
+      </svg>
+    </div>
+
+    <!-- ============================================================
+         PROJECTS — CLEAN CUT-OUT CARDS + LIVE GITHUB NOTE
+         ============================================================ -->
+    <section class="scene scene--paper" id="projects" aria-labelledby="heading-projects">
+      <div class="scene-layer scene-layer--bg" data-depth="0.14" aria-hidden="true">
+        <div class="bg-halftone bg-halftone--corner-br"></div>
+      </div>
+
+      <div class="scene-inner container">
+        <div class="chapter-head chapter-head--dark reveal">
+          <h2 class="chapter-tag chapter-tag--red" id="heading-projects">PROJECTS</h2>
+          <span class="chapter-head__scribble chapter-head__scribble--dark wiggle" id="projects-hint" aria-hidden="true">hover a card for live github note ★</span>
+        </div>
+
+        <div class="projects-collage" id="projects-collage"></div>
+      </div>
+    </section>
+
+    <!-- TORN-PAPER DIVIDER: PAPER -> RED (visible white fibers + cast shadow) -->
+    <div class="torn-divider torn-divider--red" aria-hidden="true">
+      <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+        <path d="M0,26 L62,12 L120,38 L184,16 L248,38 L314,12 L378,40 L442,16 L508,36 L574,12 L638,40 L702,16 L768,34 L832,10 L896,38 L960,18 L1024,38 L1088,12 L1152,38 L1218,16 L1282,34 L1346,14 L1440,24 L1440,60 L0,60 Z" fill="rgba(20,18,16,0.3)" transform="translate(0,-4)" />
+        <path d="M0,28 L62,14 L120,40 L184,18 L248,40 L314,14 L378,42 L442,18 L508,38 L574,14 L638,42 L702,18 L768,36 L832,12 L896,40 L960,20 L1024,40 L1088,14 L1152,40 L1218,18 L1282,36 L1346,16 L1440,26 L1440,60 L0,60 Z" fill="#FFFCF6" />
+        <path d="M0,36 L62,22 L120,48 L184,26 L248,48 L314,22 L378,50 L442,26 L508,46 L574,22 L638,50 L702,26 L768,44 L832,20 L896,48 L960,28 L1024,48 L1088,22 L1152,48 L1218,26 L1282,44 L1346,24 L1440,34 L1440,60 L0,60 Z" fill="#D62828" />
+      </svg>
+    </div>
+
+    <!-- ============================================================
+         CONTACT — BOLD STAMP RED FINALE
+         ============================================================ -->
+    <section class="scene scene--red closing" id="contact" aria-labelledby="heading-contact">
+      <div class="scene-layer scene-layer--decor" data-depth="0.22" aria-hidden="true">
+        <svg class="closing-burst wiggle" viewBox="0 0 500 500">
+          <path d="M250 18 L286 130 L402 82 L344 190 L468 232 L352 284 L414 394 L296 348 L250 470 L204 348 L86 394 L148 284 L32 232 L156 190 L98 82 L214 130 Z" fill="none" stroke="#141210" stroke-width="6" />
+        </svg>
+      </div>
+
+      <div class="scene-inner container">
+        <div class="chapter-head reveal">
+          <h2 class="chapter-tag chapter-tag--paper" id="heading-contact">CONTACT</h2>
+          <span class="chapter-head__scribble wiggle" aria-hidden="true">end credit scene ★</span>
+        </div>
+
+        <div class="closing-card cutout peel-card reveal" data-peel="3">
+          <span class="tape tape--top"></span>
+          <p class="closing-title" id="contact-heading">GET IN TOUCH!</p>
+          <p class="closing-lead" id="contact-lead"></p>
+
+          <div class="email-strip">
+            <a href="mailto:budaniyapranjal@gmail.com" class="email-sticker" id="contact-email">
+              budaniyapranjal@gmail.com
+            </a>
+            <button type="button" class="stamp-btn" id="copy-email">
+              <span id="copy-label">COPY</span>
+            </button>
           </div>
 
-          <div class="scene-inner container" data-depth="0.58">
-            <div class="chapter-head anim-part">
-              <h2 class="chapter-tag chapter-tag--paper" id="heading-contact">
-                <span class="chapter-tag__num">05</span>
-                <span>CONTACT</span>
-              </h2>
-              <span class="chapter-head__scribble wiggle" aria-hidden="true">end credit scene ★</span>
-            </div>
+          <div class="link-stickers" id="contact-links"></div>
+        </div>
 
-            <div class="closing-card cutout peel-card draggable anim-part" data-peel="3">
-              <span class="tape tape--top"></span>
-              <p class="closing-title" id="contact-heading">GET IN TOUCH!</p>
-              <p class="closing-lead" id="contact-lead"></p>
+        <footer class="footer">
+          <span id="footer-copy">© 2026 PRANJAL BUDANIYA</span>
+          <a href="#top" class="footer__top" id="back-top">BACK TO TOP ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
 
-              <div class="email-strip">
-                <a href="mailto:budaniyapranjal@gmail.com" class="email-sticker" id="contact-email">
-                  budaniyapranjal@gmail.com
-                </a>
-                <button type="button" class="stamp-btn" id="copy-email">
-                  <span id="copy-label">COPY</span>
-                </button>
-              </div>
-
-              <div class="link-stickers" id="contact-links"></div>
-            </div>
-
-            <footer class="footer anim-part">
-              <span id="footer-copy">© 2026 PRANJAL BUDANIYA</span>
-              <button type="button" class="footer__top" id="back-top">BACK TO START ↺</button>
-            </footer>
-          </div>
-        </section>
-
-      </main>
-    </div>
-  </div>
-
-  <!-- SAFE NON-OVERLAPPING BOTTOM DESK RAIL (tiny chapter jump tabs + progress stamp) -->
-  <nav class="desk-rail" id="desk-rail" aria-label="Scene navigation">
-    <div class="rail-tabs" id="rail-tabs">
-      <button type="button" class="rail-tab is-active" data-goto="0" aria-label="Go to Intro">00</button>
-      <button type="button" class="rail-tab" data-goto="1" aria-label="Go to About">01</button>
-      <button type="button" class="rail-tab" data-goto="2" aria-label="Go to Skills">02</button>
-      <button type="button" class="rail-tab" data-goto="3" aria-label="Go to Interests">03</button>
-      <button type="button" class="rail-tab" data-goto="4" aria-label="Go to Projects">04</button>
-      <button type="button" class="rail-tab" data-goto="5" aria-label="Go to Contact">05</button>
-    </div>
-    <div class="frame-stamp" id="frame-stamp" aria-live="polite">
-      <span class="frame-stamp__label" id="stamp-chapter">CH.00</span>
-      <span class="frame-stamp__sep">/</span>
-      <span class="frame-stamp__pct" id="stamp-pct">00%</span>
-    </div>
-  </nav>
-
-  <!-- Local vendored libraries (zero CDN failure, instant load, zero console errors) -->
   <script src="vendor/three.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
-  <script src="vendor/lenis.min.js"></script>
-  <script src="data.js?v=ce4"></script>
-  <script src="script.js?v=ce4"></script>
+  <script src="data.js?v=ce6"></script>
+  <script src="script.js?v=ce6"></script>
 </body>
 </html>

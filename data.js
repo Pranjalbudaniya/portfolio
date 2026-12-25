@@ -28,7 +28,6 @@ window.PORTFOLIO = {
 
   skills: [
     {
-      num: "01",
       stamp: "LANG",
       group: "Languages",
       tokens: ["Python", "C++", "HTML", "CSS"],
@@ -36,7 +35,6 @@ window.PORTFOLIO = {
       doodle: "brackets"
     },
     {
-      num: "02",
       stamp: "CRAFT",
       group: "Focus",
       tokens: ["Android Apps", "UI Craft", "Material 3", "Offline-First"],
@@ -44,7 +42,6 @@ window.PORTFOLIO = {
       doodle: "phone"
     },
     {
-      num: "03",
       stamp: "FLOW",
       group: "Workflow",
       tokens: ["Rapid Prototyping", "Iterative UI", "Git & GitHub"],
@@ -55,23 +52,17 @@ window.PORTFOLIO = {
 
   interests: [
     {
-      num: "01",
       tag: "MOBILE",
-      kanji: "壱",
       title: "Android Apps",
       description: "Shipping fast, ad-free native apps that feel snappy, private, and genuinely useful every day."
     },
     {
-      num: "02",
       tag: "DESIGN",
-      kanji: "弐",
       title: "UI & Interface Craft",
       description: "Typography, spacing, dark themes, and the tiny interaction details that make software pleasant to use."
     },
     {
-      num: "03",
       tag: "BUILD",
-      kanji: "参",
       title: "Open-Source Builds",
       description: "Experimenting with new patterns, refining local-first tools, and shipping clean projects on GitHub."
     }
@@ -79,7 +70,6 @@ window.PORTFOLIO = {
 
   projects: [
     {
-      num: "01",
       repo: "Pranjalbudaniya/Drift-Stream",
       title: "Drift Stream",
       description: "Native Android client for Stremio addons with profiles, torrent streaming, and a libVLC player.",
@@ -89,7 +79,6 @@ window.PORTFOLIO = {
       url: "https://github.com/Pranjalbudaniya/Drift-Stream"
     },
     {
-      num: "02",
       repo: "Pranjalbudaniya/NexusKit",
       title: "NexusKit",
       description: "Offline-first Android utility & productivity suite with Material You theming and home widgets.",
@@ -99,7 +88,6 @@ window.PORTFOLIO = {
       url: "https://github.com/Pranjalbudaniya/NexusKit"
     },
     {
-      num: "03",
       repo: "Pranjalbudaniya/expense-tracker",
       title: "NexusSave",
       description: "Offline-first personal finance & expense tracking Android app built with Jetpack Compose, Room, and Material 3.",
