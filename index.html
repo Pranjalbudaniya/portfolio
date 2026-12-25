@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranjal Budaniya — Portfolio</title>
+  <meta name="description" content="Pranjal Budaniya — Android apps, UI craft, skills, projects, and contact." />
+  <meta property="og:title" content="Pranjal Budaniya — Portfolio" />
+  <meta property="og:description" content="Pranjal Budaniya — Android apps, UI craft, skills, projects, and contact." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#F9F9F7" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle scroll depth rule (non-interactive) -->
+  <div class="scroll-line" id="scroll-line" aria-hidden="true">
+    <div class="scroll-line__bar" id="scroll-bar"></div>
+  </div>
+
+  <main id="top">
+    <!-- BAND 0: OPENING POSTER (Paper, Zero Top Buttons, Zero Images) -->
+    <section class="poster-band surface-paper" aria-label="Introduction">
+      <div class="container">
+        <div class="masthead">
+          <span class="masthead__item" id="masthead-name">Pranjal Budaniya</span>
+          <span class="masthead__item masthead__mono" id="masthead-year">2026</span>
+        </div>
+
+        <div class="hero">
+          <div class="hero__type-wrap">
+            <h1 class="hero__title" id="hero-title">
+              <span class="hero__word hero__word--solid" id="hero-first">Pranjal</span>
+              <span class="hero__word hero__word--outline" id="hero-last">Budaniya</span>
+            </h1>
+            <span class="hero__index" aria-hidden="true" id="hero-watermark">01</span>
+          </div>
+
+          <div class="hero__rule"></div>
+
+          <div class="grid-row hero__meta-row">
+            <div class="col-label">
+              <p class="meta-primary" id="hero-role">Android Apps &amp; UI</p>
+              <p class="meta-muted" id="hero-location">India</p>
+            </div>
+            <div class="col-content hero__meta-right">
+              <p class="hero__tagline" id="hero-tagline">
+                Building native Android apps with a soft spot for clean, uncluttered UI.
+              </p>
+              <span class="hero__scroll-hint" aria-hidden="true">Scroll ↓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scroll-Scrubbed Kinetic Type Ribbon -->
+      <div class="kinetic-strip" aria-hidden="true">
+        <div class="kinetic-strip__track" id="kinetic-track"></div>
+      </div>
+    </section>
+
+    <!-- BAND 1: ABOUT (Crisp Alabaster Paper) -->
+    <section class="band surface-paper" id="about" aria-labelledby="heading-about">
+      <div class="container">
+        <div class="grid-row">
+          <div class="col-label">
+            <h2 class="band__label" id="heading-about">
+              <span class="band__num">01</span>
+              <span>About</span>
+            </h2>
+          </div>
+          <div class="col-content">
+            <p class="statement js-enter" id="about-statement"></p>
+            <p class="prose js-enter" id="about-body"></p>
+            <dl class="detail-list js-enter" id="about-details"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: SKILLS (Full-Bleed Obsidian Inversion) -->
+    <section class="band surface-obsidian" id="skills" aria-labelledby="heading-skills">
+      <div class="container">
+        <div class="grid-row">
+          <div class="col-label">
+            <h2 class="band__label" id="heading-skills">
+              <span class="band__num">02</span>
+              <span>Skills</span>
+            </h2>
+          </div>
+          <div class="col-content">
+            <div class="skill-matrix" id="skills-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: INTERESTS (Paper — Outlined-to-Solid Typographic Numerals) -->
+    <section class="band surface-paper" id="interests" aria-labelledby="heading-interests">
+      <div class="container">
+        <div class="grid-row">
+          <div class="col-label">
+            <h2 class="band__label" id="heading-interests">
+              <span class="band__num">03</span>
+              <span>Interests</span>
+            </h2>
+          </div>
+          <div class="col-content">
+            <div class="interest-stack" id="interests-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 4: PROJECTS (Paper — Architectural Index Table) -->
+    <section class="band band--tight-top surface-paper" id="projects" aria-labelledby="heading-projects">
+      <div class="container">
+        <div class="grid-row">
+          <div class="col-label">
+            <h2 class="band__label" id="heading-projects">
+              <span class="band__num">04</span>
+              <span>Projects</span>
+            </h2>
+          </div>
+          <div class="col-content">
+            <div class="index-table" id="projects-table" role="table" aria-label="Projects index">
+              <div class="index-table__head" role="row">
+                <span role="columnheader">Entry</span>
+                <span role="columnheader">Type</span>
+                <span role="columnheader" class="align-right">Year</span>
+              </div>
+              <div id="projects-rows" role="rowgroup"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 5: CONTACT (Full-Bleed International Klein Blue Closing Poster) -->
+    <section class="band surface-cobalt closing" id="contact" aria-labelledby="heading-contact">
+      <div class="container">
+        <div class="grid-row">
+          <div class="col-label">
+            <h2 class="band__label" id="heading-contact">
+              <span class="band__num">05</span>
+              <span>Contact</span>
+            </h2>
+          </div>
+          <div class="col-content">
+            <p class="closing__display js-enter" id="contact-heading">Get in touch.</p>
+            <p class="closing__lead js-enter" id="contact-lead"></p>
+
+            <div class="email-block js-enter">
+              <a href="mailto:budaniyapranjal@gmail.com" class="email-link" id="contact-email">budaniyapranjal@gmail.com</a>
+              <button type="button" class="copy-inline" id="copy-email">Copy address</button>
+            </div>
+
+            <ul class="social-list js-enter" id="contact-links"></ul>
+          </div>
+        </div>
+
+        <footer class="footer">
+          <span id="footer-copy">© 2026 Pranjal Budaniya</span>
+          <a href="#top" class="footer__top" id="back-top">Back to top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
