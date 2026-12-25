@@ -1,6 +1,6 @@
 /**
  * PORTFOLIO CONTENT — PRANJAL BUDANIYA
- * Real content only — zero placeholder filler.
+ * Real content only — zero AI references, zero placeholder filler.
  */
 
 window.PORTFOLIO = {
@@ -47,7 +47,7 @@ window.PORTFOLIO = {
       num: "03",
       stamp: "FLOW",
       group: "Workflow",
-      tokens: ["AI Workflows", "Prototyping", "Git & GitHub"],
+      tokens: ["Rapid Prototyping", "Iterative UI", "Git & GitHub"],
       note: "Turning rough concepts into working builds quickly and cleanly.",
       doodle: "bolt"
     }
@@ -70,43 +70,43 @@ window.PORTFOLIO = {
     },
     {
       num: "03",
-      tag: "EXPLORE",
+      tag: "BUILD",
       kanji: "参",
-      title: "AI & Exploration",
-      description: "Using modern AI workflows to learn faster, experiment freely, and turn rough ideas into working builds."
+      title: "Open-Source Builds",
+      description: "Experimenting with new patterns, refining local-first tools, and shipping clean projects on GitHub."
     }
   ],
 
   projects: [
     {
       num: "01",
+      repo: "Pranjalbudaniya/Drift-Stream",
       title: "Drift Stream",
       description: "Native Android client for Stremio addons with profiles, torrent streaming, and a libVLC player.",
       type: "ANDROID · KOTLIN",
       tags: ["libVLC", "Torrents", "Profiles"],
       year: "2026",
-      url: "https://github.com/Pranjalbudaniya/Drift-Stream",
-      sketch: "stream"
+      url: "https://github.com/Pranjalbudaniya/Drift-Stream"
     },
     {
       num: "02",
+      repo: "Pranjalbudaniya/NexusKit",
       title: "NexusKit",
       description: "Offline-first Android utility & productivity suite with Material You theming and home widgets.",
       type: "ANDROID · KOTLIN",
       tags: ["Compose", "Widgets", "Offline"],
       year: "2026",
-      url: "https://github.com/Pranjalbudaniya/NexusKit",
-      sketch: "kit"
+      url: "https://github.com/Pranjalbudaniya/NexusKit"
     },
     {
       num: "03",
+      repo: "Pranjalbudaniya/expense-tracker",
       title: "NexusSave",
       description: "Offline-first personal finance & expense tracking Android app built with Jetpack Compose, Room, and Material 3.",
       type: "ANDROID · KOTLIN",
       tags: ["Room DB", "Material 3", "Local"],
       year: "2026",
-      url: "https://github.com/Pranjalbudaniya/expense-tracker",
-      sketch: "save"
+      url: "https://github.com/Pranjalbudaniya/expense-tracker"
     }
   ],
 
